@@ -1,0 +1,188 @@
+(function () {
+  function ready(fn) {
+    if (document.readyState !== 'loading') fn();
+    else document.addEventListener('DOMContentLoaded', fn);
+  }
+
+  ready(function () {
+    var form = document.getElementById('nyfRegisterForm');
+    if (!form || form.getAttribute('data-bound') === '1') return;
+    form.setAttribute('data-bound', '1');
+
+    var statusEl = form.querySelector('[data-form-status]');
+    var submitBtn = form.querySelector('.str-form__submit');
+
+    function lang() {
+      return document.documentElement.lang === 'ar' ? 'ar' : 'en';
+    }
+
+    function msg(key) {
+      var COPY = {
+        required: { en: 'This field is required.', ar: 'لازم تعبّي هالحقل.' },
+        phone: { en: 'Enter a valid phone number.', ar: 'اكتبي رقم موبايل/واتساب صح.' },
+        sending: { en: 'Saving & opening payment…', ar: 'عم نحفظ ونفتح الدفع…' },
+        payment_retry: {
+          en: 'Registration saved — tap again to retry secure payment.',
+          ar: 'انحفظ التسجيل — اضغطي مرة ثانية لإعادة محاولة الدفع.',
+        },
+        error: {
+          en: 'Something went wrong. Please try again or message Nawal on WhatsApp.',
+          ar: 'صار في مشكلة. جرّبي مرة ثانية أو تواصلي مع نوال على واتساب.',
+        },
+        pay_unavailable: {
+          en: 'Card payment is temporarily unavailable. Please contact Nawal on WhatsApp.',
+          ar: 'الدفع بالبطاقة غير متاح حالياً. تواصلي مع نوال على واتساب.',
+        },
+      };
+      var l = lang();
+      return (COPY[key] && COPY[key][l]) || '';
+    }
+
+    function setError(field, message) {
+      var el = form.querySelector('[data-field="' + field + '"]');
+      if (!el) return;
+      el.hidden = !message;
+      el.textContent = message || '';
+      var input = form.querySelector('[name="' + field + '"], #' + field);
+      if (input) {
+        if (message) input.setAttribute('aria-invalid', 'true');
+        else input.removeAttribute('aria-invalid');
+      }
+    }
+
+    function normalizePhone(value) {
+      var phone = String(value || '')
+        .replace(/[\u0660-\u0669]/g, function (d) {
+          return String(d.charCodeAt(0) - 0x0660);
+        })
+        .replace(/[\u06F0-\u06F9]/g, function (d) {
+          return String(d.charCodeAt(0) - 0x06f0);
+        })
+        .trim()
+        .replace(/[\s\-().\/\u200e\u200f]/g, '');
+      if (phone.indexOf('00') === 0) phone = '+' + phone.slice(2);
+      return phone;
+    }
+
+    async function sendRegistration(fullName, phone, note) {
+      var now = new Date();
+      var retreatLabel = lang() === 'ar' ? 'خلوة ملامح عامٍ جديد' : 'Features of a New Year';
+      var payload = {
+        id: 'req-nyf-' + now.getTime(),
+        source: 'new-year-features-registration',
+        retreatType: retreatLabel,
+        submittedAt: now.toISOString(),
+        fullName: fullName,
+        phone: phone,
+        age: '',
+        city: 'Villa Laline — Yarka',
+        reason: 'Friday 18 Dec 2026 day retreat',
+        expectation: '',
+        yogaExperience: '',
+        healthStatus: '',
+        healthDetails: '',
+        activities: [],
+        freeNote: note || 'New year features retreat · 595 ILS',
+        status: 'pending',
+        createdAt: now.toISOString(),
+      };
+
+      var res = await fetch('/api/retreat-request', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      if (!res.ok) {
+        var errBody = await res.json().catch(function () {
+          return {};
+        });
+        throw new Error(errBody.error || 'Registration submit failed');
+      }
+      return payload;
+    }
+
+    if (window.nyfRetreatPay) {
+      window.nyfRetreatPay.loadPaymentOptions();
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      setError('fullName', '');
+      setError('phone', '');
+
+      var fullName = document.getElementById('nyfName').value.trim();
+      var phone = normalizePhone(document.getElementById('nyfPhone').value);
+      var note = document.getElementById('nyfNote').value.trim();
+      var ok = true;
+      if (!fullName) {
+        setError('fullName', msg('required'));
+        ok = false;
+      }
+      if (!phone || phone.replace(/\D/g, '').length < 7) {
+        setError('phone', msg('phone'));
+        ok = false;
+      }
+      if (!ok) return;
+
+      var pay = window.nyfRetreatPay;
+      if (!pay) {
+        if (statusEl) {
+          statusEl.hidden = false;
+          statusEl.textContent = msg('error');
+        }
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.setAttribute('data-nyf-sending', '1');
+      if (statusEl) {
+        statusEl.hidden = false;
+        statusEl.textContent = msg('sending');
+        statusEl.classList.remove('is-error');
+      }
+
+      pay
+        .loadPaymentOptions()
+        .then(function () {
+          if (!pay.isCardCheckoutAvailable()) {
+            if (statusEl) statusEl.textContent = msg('pay_unavailable');
+            submitBtn.disabled = false;
+            submitBtn.removeAttribute('data-nyf-sending');
+            return null;
+          }
+          return sendRegistration(fullName, phone, note);
+        })
+        .then(function (saved) {
+          if (!saved) return;
+          return pay.startCheckout(
+            {
+              fullName: fullName,
+              phone: phone,
+              email: '',
+              requestId: saved.id,
+              note: note,
+            },
+            statusEl,
+            submitBtn,
+          );
+        })
+        .then(function (redirected) {
+          if (redirected) return;
+          if (statusEl && statusEl.textContent === msg('sending')) {
+            statusEl.textContent = msg('payment_retry');
+            statusEl.classList.add('is-error');
+          }
+        })
+        .catch(function () {
+          if (statusEl) {
+            statusEl.textContent = msg('error');
+            statusEl.classList.add('is-error');
+          }
+        })
+        .finally(function () {
+          submitBtn.removeAttribute('data-nyf-sending');
+          if (pay) pay.refreshSubmitState();
+        });
+    });
+  });
+})();

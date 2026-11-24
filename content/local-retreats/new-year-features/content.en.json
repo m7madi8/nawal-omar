@@ -1,0 +1,102 @@
+{
+  "hero": {
+    "dateDuration": "Friday 18 Dec 2026 | 09:00–17:30 | Villa Laline, Yarka",
+    "subtitle": "A women’s year-end retreat with Nawal Omar"
+  },
+  "intro": {
+    "paragraphs": [
+      "Before a new year begins — when did you last sit with yourself and ask: what do I want to make more space for in my life?",
+      "We meet at a private, elegant villa overlooking the Galilee. The morning opens with coffee, yoga and breath; part of the day is for the heated pool, jacuzzi and a beautiful lunch. In the afternoon you create your vision board for the year ahead, and we close with a deep Sound Healing session."
+    ]
+  },
+  "destination": {
+    "heading": "Venue | Villa Laline — Yarka",
+    "venueUrl": "https://www.rrr.co.il/villas/showCabin.asp?site=1069",
+    "paragraphs": [
+      "Villa Laline combines elegance and privacy, with Galilee mountain views, a covered heated pool and a jacuzzi.",
+      "A limited women-only group — one full day to reconnect, between yoga, creative workshop and sound."
+    ]
+  },
+  "journey": {
+    "days": [
+      {
+        "dayLabel": "Retreat day",
+        "dateLabel": "Friday 18 December 2026",
+        "items": [
+          {
+            "time": "09:00–10:00",
+            "title": "Welcome & morning coffee",
+            "description": "Coffee, hot drinks and a light morning welcome. Arrive at your own pace, meet the women in the group and ease into the day."
+          },
+          {
+            "time": "09:30–11:00",
+            "title": "Yoga, breath & intention for the day",
+            "description": "Circle & ice-breaker\n\nWe open with a getting-to-know-you circle and a moment to set a personal intention for the day, then a yoga practice blending movement and breath — each woman moves at her own pace."
+          },
+          {
+            "time": "11:00–13:00",
+            "title": "Villa time & luxury lunch",
+            "description": "Swim, relax or linger with the group at the villa. Then we gather for a generous lunch."
+          },
+          {
+            "time": "13:00–15:30",
+            "title": "Vision Board workshop",
+            "description": "A vision board is images and words you choose to express what you want to make space for in the new year. You leave with clarity — and a board to take home.\n\nGuided visualisation, NLP-inspired prompts, then you choose images and words, design your board and write one small step to begin."
+          },
+          {
+            "time": "15:30–16:30",
+            "title": "Deep Sound Healing",
+            "description": "A sound relaxation session: comfortable rest, tones and ringing bowls, with silence to absorb the day."
+          },
+          {
+            "time": "16:30–17:00",
+            "title": "Closing circle",
+            "description": "A short closing circle. Share a word or takeaway if you wish. By 17:30 you leave with your vision board and the first step you chose."
+          }
+        ]
+      }
+    ]
+  },
+  "included": {
+    "heading": "What's included",
+    "items": [
+      "Morning welcome & light hospitality",
+      "Intention & connection circle",
+      "Yoga and conscious breath",
+      "Heated pool & jacuzzi at the villa",
+      "Luxury lunch",
+      "Vision Board workshop with materials",
+      "Sound Healing session",
+      "Closing circle — take your board home"
+    ]
+  },
+  "pricing": {
+    "heading": "Investment",
+    "discountNote": "Full-day participation — single secure payment via Hyp.",
+    "rooms": [
+      {
+        "name": "Full day | complete registration",
+        "originalPrice": "₪595",
+        "discountedPrice": ""
+      }
+    ]
+  },
+  "registration": {
+    "heading": "Register",
+    "paragraphs": [
+      "Book your place for Friday 18 Dec — places are limited to keep the experience intimate."
+    ],
+    "submitLabel": {
+      "en": "Book your spot for Friday 18 Dec",
+      "ar": "احجزي مكانك لخلوة الجمعة 18.12"
+    }
+  },
+  "cancellation": {
+    "heading": "Cancellation policy",
+    "paragraphs": [
+      "Cancellation 7+ days before the retreat: 70% refund of amounts paid.",
+      "Cancellation less than 7 days before, or no-show: no refund.",
+      "If the organiser cancels: full refund."
+    ]
+  }
+}

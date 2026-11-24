@@ -756,6 +756,27 @@
   max-width: 36rem;
 }
 
+.str-hero__subtitle {
+  margin: 0.75rem 0 0;
+  max-width: 36rem;
+  color: var(--str-muted);
+}
+
+.str-venue-link {
+  font-weight: 500;
+  color: var(--color-accent, #6f523e);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.str-pricing__grid--solo {
+  max-width: 22rem;
+}
+
+.str-price-card--solo {
+  border: 1px solid var(--str-line, rgba(0, 0, 0, 0.08));
+}
+
 .str-price-card__name {
   margin: 0 0 0.35rem;
   font-size: 1.05rem;

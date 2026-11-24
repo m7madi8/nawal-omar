@@ -1,7 +1,15 @@
 import LegacyPage from '@/components/LegacyPage';
 import { STR_IMAGES, STR_TITLE } from '@/lib/localRetreats/spaceToReturnImages.js';
+import { NYF_IMAGES, NYF_TITLE } from '@/lib/localRetreats/newYearFeaturesImages.js';
 import { isSpaceToReturnContentReady } from '@/lib/localRetreats/loadSpaceToReturnContent.js';
 import { loadSpaceToReturnContent } from '@/lib/localRetreats/loadSpaceToReturnContent.js';
+import {
+  isNewYearFeaturesContentReady,
+  loadNewYearFeaturesContent,
+} from '@/lib/localRetreats/loadNewYearFeaturesContent.js';
+import { buildLegacyRenderedHtml, PUBLIC_PAGE_DEFAULTS } from '@/lib/publicPage.js';
+
+export const revalidate = 0;
 
 export const metadata = {
   title: 'Local Retreats',
@@ -9,12 +17,23 @@ export const metadata = {
     'Local retreats with Nawal Yoga — programs close to home.',
 };
 
-const strContent = loadSpaceToReturnContent();
-const contentReady = isSpaceToReturnContentReady(strContent);
-const cardTeaserEn = contentReady ? strContent.en.hero.dateDuration : '';
-const cardTeaserAr = contentReady ? strContent.ar.hero.dateDuration : '';
+function escAttr(s) {
+  return String(s).replace(/"/g, '&quot;');
+}
 
-const html = `
+function buildLocalRetreatsHubHtml() {
+  const strContent = loadSpaceToReturnContent();
+  const contentReady = isSpaceToReturnContentReady(strContent);
+  const cardTeaserEn = contentReady ? strContent.en.hero.dateDuration : '';
+  const cardTeaserAr = contentReady ? strContent.ar.hero.dateDuration : '';
+
+  const nyfContent = loadNewYearFeaturesContent();
+  const nyfReady = isNewYearFeaturesContentReady(nyfContent);
+  const nyfTeaserEn = nyfReady ? nyfContent.en.hero.dateDuration : '';
+  const nyfTeaserAr = nyfReady ? nyfContent.ar.hero.dateDuration : '';
+  const showNyfCard = nyfReady;
+
+  return `
 <main class="ny-inner ny-world inner-retreats-hub">
   <section class="ny-world-hero" aria-labelledby="local-retreats-title">
     <div class="ny-world-hero__media" aria-hidden="true">
@@ -35,37 +54,59 @@ const html = `
       <div class="ny-door-grid">
         <a href="/local-retreats/a-space-to-return" class="ny-door str-hub-card reveal" aria-labelledby="str-card-title">
           <div class="ny-door__media" aria-hidden="true">
-            <img class="str-hub-card__img" src="${STR_IMAGES.cardCover}" alt="" width="1600" height="1200" loading="lazy" decoding="async" data-en-alt="${STR_TITLE.en}" data-ar-alt="${STR_TITLE.ar}">
+            <img class="str-hub-card__img" src="${STR_IMAGES.cardCover}" alt="" width="1600" height="1200" loading="lazy" decoding="async" data-en-alt="${escAttr(STR_TITLE.en)}" data-ar-alt="${escAttr(STR_TITLE.ar)}">
           </div>
           <div class="ny-door__scrim" aria-hidden="true"></div>
           <span class="ny-door__num" aria-hidden="true">01</span>
           <div class="ny-door__copy">
             <span class="eyebrow" data-en="Local retreat" data-ar="خلوة محلية">Local retreat</span>
-            <h2 id="str-card-title" class="ny-door__title" data-en="${STR_TITLE.en}" data-ar="${STR_TITLE.ar}">${STR_TITLE.en}</h2>
+            <h2 id="str-card-title" class="ny-door__title" data-en="${escAttr(STR_TITLE.en)}" data-ar="${escAttr(STR_TITLE.ar)}">${STR_TITLE.en}</h2>
             ${
               contentReady
-                ? `<p class="ny-door__text" data-en="${cardTeaserEn.replace(/"/g, '&quot;')}" data-ar="${cardTeaserAr.replace(/"/g, '&quot;')}">${cardTeaserEn}</p>`
+                ? `<p class="ny-door__text" data-en="${escAttr(cardTeaserEn)}" data-ar="${escAttr(cardTeaserAr)}">${cardTeaserEn}</p>`
                 : ''
             }
             <span class="ny-door__cta" data-en="Explore the retreat" data-ar="استكشفي الخلوة">Explore the retreat</span>
           </div>
         </a>
+        ${
+          showNyfCard
+            ? `<a href="/local-retreats/new-year-features" class="ny-door nyf-hub-card reveal" aria-labelledby="nyf-card-title">
+          <div class="ny-door__media" aria-hidden="true">
+            <img class="str-hub-card__img nyf-hub-card__img" src="${NYF_IMAGES.cardCover}" alt="" width="1600" height="1200" loading="lazy" decoding="async" data-en-alt="${escAttr(NYF_TITLE.en)}" data-ar-alt="${escAttr(NYF_TITLE.ar)}">
+          </div>
+          <div class="ny-door__scrim" aria-hidden="true"></div>
+          <span class="ny-door__num" aria-hidden="true">02</span>
+          <div class="ny-door__copy">
+            <span class="eyebrow" data-en="Local retreat · Women only" data-ar="خلوة محلية · نسائية">Local retreat · Women only</span>
+            <h2 id="nyf-card-title" class="ny-door__title" data-en="${escAttr(NYF_TITLE.en)}" data-ar="${escAttr(NYF_TITLE.ar)}">${NYF_TITLE.en}</h2>
+            <p class="ny-door__text" data-en="${escAttr(nyfTeaserEn)}" data-ar="${escAttr(nyfTeaserAr)}">${nyfTeaserEn}</p>
+            <span class="ny-door__cta" data-en="Explore the retreat" data-ar="استكشفي الخلوة">Explore the retreat</span>
+          </div>
+        </a>`
+            : ''
+        }
       </div>
     </div>
   </section>
 </main>
 `;
+}
 
 export default function Page() {
+  const pageHtml = buildLocalRetreatsHubHtml();
+  const prebuiltHtml = buildLegacyRenderedHtml(pageHtml, { currentNav: 'local-retreats' });
+
   return (
     <LegacyPage
-      lang="en"
-      dir="rtl"
+      lang={PUBLIC_PAGE_DEFAULTS.lang}
+      dir={PUBLIC_PAGE_DEFAULTS.dir}
       bodyClassName=""
       styles={['/legacy/css/inner-retreats.css', '/legacy/css/retreats-hub.css']}
       scripts={[]}
       inlineScripts={[]}
-      html={html}
+      html={pageHtml}
+      prebuiltHtml={prebuiltHtml}
       currentNav="local-retreats"
     />
   );

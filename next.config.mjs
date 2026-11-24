@@ -4,7 +4,11 @@ const nextConfig = {
   /** CMS JSON read at runtime (dynamic STR page + admin API). */
   outputFileTracingIncludes: {
     '/local-retreats/a-space-to-return': ['./content/local-retreats/space-to-return/**'],
-    '/local-retreats': ['./content/local-retreats/space-to-return/**'],
+    '/local-retreats/new-year-features': ['./content/local-retreats/new-year-features/**'],
+    '/local-retreats': [
+      './content/local-retreats/space-to-return/**',
+      './content/local-retreats/new-year-features/**',
+    ],
     '/api/admin/content/local-retreats/space-to-return': [
       './content/local-retreats/space-to-return/**',
     ],
