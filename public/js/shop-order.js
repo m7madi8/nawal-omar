@@ -122,6 +122,8 @@
 
     submitBtn.disabled = true;
     submitBtn.setAttribute('aria-busy', 'true');
+    var onlinePay = payload.payment === 'hyp' || payload.payment === 'stripe' || payload.payment === 'card';
+    if (onlinePay && window.nawalHypPayLoading) window.nawalHypPayLoading.show('opening');
 
     try {
       var res = await fetch('/api/shop/order', {
@@ -136,9 +138,11 @@
       closeDrawer();
       form.reset();
       if ((result.via === 'stripe' || result.via === 'hyp') && result.url) {
-        window.location.href = result.url;
+        if (window.nawalHypPayLoading) window.nawalHypPayLoading.show('redirect');
+        window.location.assign(result.url);
         return;
       }
+      if (window.nawalHypPayLoading) window.nawalHypPayLoading.hide();
       if (result.via === 'whatsapp' && result.waUrl) {
         window.open(result.waUrl, '_blank', 'noopener');
       }
@@ -148,6 +152,7 @@
       }
       window.location.href = '/shop/thanks?via=' + encodeURIComponent(result.via || 'cash');
     } catch (error) {
+      if (window.nawalHypPayLoading) window.nawalHypPayLoading.hide();
       showError(error.message || (isAr() ? 'تعذّر إتمام الطلب.' : 'Could not place the order.'));
     } finally {
       submitBtn.disabled = false;

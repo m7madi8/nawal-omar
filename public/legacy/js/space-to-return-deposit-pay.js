@@ -174,6 +174,7 @@
       btn.disabled = true;
       btn.setAttribute('aria-busy', 'true');
     }
+    if (window.nawalHypPayLoading) window.nawalHypPayLoading.show('opening');
 
     try {
       var notes = customer.requestId ? 'Registration request ' + customer.requestId : '';
@@ -206,6 +207,7 @@
         return {};
       });
       if (!res.ok || !data.url) {
+        if (window.nawalHypPayLoading) window.nawalHypPayLoading.hide();
         setStatus(statusEl, mapApiError(data, res.ok), true);
         return false;
       }
@@ -220,9 +222,11 @@
           }),
         );
       } catch (_e) {}
-      window.location.href = data.url;
+      if (window.nawalHypPayLoading) window.nawalHypPayLoading.show('redirect');
+      window.location.assign(data.url);
       return true;
     } catch (_e) {
+      if (window.nawalHypPayLoading) window.nawalHypPayLoading.hide();
       setStatus(statusEl, t('network_error'), true);
       return false;
     } finally {

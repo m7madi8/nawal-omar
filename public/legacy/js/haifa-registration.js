@@ -220,6 +220,7 @@ pack4: 260,
     }
 
     async function startOnlineCheckout(fullName, phone, hypPayMethod) {
+      if (window.nawalHypPayLoading) window.nawalHypPayLoading.show("opening");
       var res = await fetch("/api/commerce/checkout", {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
@@ -237,11 +238,13 @@ pack4: 260,
         return {};
       });
       if (!res.ok || !data.url) {
+        if (window.nawalHypPayLoading) window.nawalHypPayLoading.hide();
         var err = new Error(data.error || "Checkout failed");
         err.code = data.code;
         throw err;
       }
-      window.location.href = data.url;
+      if (window.nawalHypPayLoading) window.nawalHypPayLoading.show("redirect");
+      window.location.assign(data.url);
     }
 
     function handleReturnQuery() {
@@ -297,6 +300,7 @@ pack4: 260,
         closeModal();
         showSuccess(t("haifa_register_success"));
       } catch (err) {
+        if (window.nawalHypPayLoading) window.nawalHypPayLoading.hide();
         console.error(err);
         if (
           err.code === "HYP_DISABLED" ||

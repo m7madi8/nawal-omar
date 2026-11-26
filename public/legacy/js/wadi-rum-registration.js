@@ -552,13 +552,17 @@
 
     if (form.getAttribute("data-pay-retry") === "1" && window.__wadiRumPayRetry && window.wadiRumDepositPay) {
       setSending(true);
+      if (window.nawalHypPayLoading) window.nawalHypPayLoading.show("opening");
       try {
         var retryOk = await window.wadiRumDepositPay.startCheckout(
           window.__wadiRumPayRetry,
           statusEl,
           submitBtn
         );
-        if (!retryOk) setStatus("paymentRetry");
+        if (!retryOk) {
+          if (window.nawalHypPayLoading) window.nawalHypPayLoading.hide();
+          setStatus("paymentRetry");
+        }
       } finally {
         setSending(false);
       }
@@ -570,11 +574,13 @@
       return;
     }
     setSending(true);
+    if (window.nawalHypPayLoading) window.nawalHypPayLoading.show("saving");
     var roomId = selectedRoomId();
     try {
       if (window.wadiRumDepositPay && typeof window.wadiRumDepositPay.loadPaymentOptions === "function") {
         await window.wadiRumDepositPay.loadPaymentOptions();
         if (!window.wadiRumDepositPay.isCardCheckoutAvailable()) {
+          if (window.nawalHypPayLoading) window.nawalHypPayLoading.hide();
           setSending(false);
           setStatus("paymentUnavailable");
           return;
@@ -596,6 +602,7 @@
           roomId: roomId
         });
         if (typeof window.wadiRumDepositPay.startCheckout === "function") {
+          if (window.nawalHypPayLoading) window.nawalHypPayLoading.show("opening");
           setSending(true);
           var redirected = await window.wadiRumDepositPay.startCheckout(
             {
@@ -610,12 +617,15 @@
           );
           setSending(false);
           if (redirected) return;
+          if (window.nawalHypPayLoading) window.nawalHypPayLoading.hide();
           showPaymentRetry(saved, roomId);
           return;
         }
       }
+      if (window.nawalHypPayLoading) window.nawalHypPayLoading.hide();
       setStatus("paymentUnavailable");
     } catch (err) {
+      if (window.nawalHypPayLoading) window.nawalHypPayLoading.hide();
       setSending(false);
       var reason = err && err.name === "AbortError" ? "timeout" : err instanceof TypeError ? "network" : "server";
       track("form_submit_fail", { reason: reason });

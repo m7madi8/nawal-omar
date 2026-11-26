@@ -140,11 +140,13 @@
         statusEl.textContent = msg('sending');
         statusEl.classList.remove('is-error');
       }
+      if (window.nawalHypPayLoading) window.nawalHypPayLoading.show('saving');
 
       pay
         .loadPaymentOptions()
         .then(function () {
           if (!pay.isCardCheckoutAvailable()) {
+            if (window.nawalHypPayLoading) window.nawalHypPayLoading.hide();
             if (statusEl) statusEl.textContent = msg('pay_unavailable');
             submitBtn.disabled = false;
             submitBtn.removeAttribute('data-nyf-sending');
@@ -154,6 +156,7 @@
         })
         .then(function (saved) {
           if (!saved) return;
+          if (window.nawalHypPayLoading) window.nawalHypPayLoading.show('opening');
           return pay.startCheckout(
             {
               fullName: fullName,
@@ -168,12 +171,14 @@
         })
         .then(function (redirected) {
           if (redirected) return;
+          if (window.nawalHypPayLoading) window.nawalHypPayLoading.hide();
           if (statusEl && statusEl.textContent === msg('sending')) {
             statusEl.textContent = msg('payment_retry');
             statusEl.classList.add('is-error');
           }
         })
         .catch(function () {
+          if (window.nawalHypPayLoading) window.nawalHypPayLoading.hide();
           if (statusEl) {
             statusEl.textContent = msg('error');
             statusEl.classList.add('is-error');

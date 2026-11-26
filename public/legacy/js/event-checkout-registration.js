@@ -264,6 +264,7 @@
     }
 
     async function startOnlineCheckout(fullName, phone, notes, hypPayMethod) {
+      if (global.nawalHypPayLoading) global.nawalHypPayLoading.show("opening");
       var tierInput = form.querySelector('input[name="eventPriceTier"]:checked');
       var priceTier = tierInput ? tierInput.value : selectedTier;
       var res = await fetch("/api/commerce/checkout", {
@@ -284,11 +285,13 @@
         return {};
       });
       if (!res.ok || !data.url) {
+        if (global.nawalHypPayLoading) global.nawalHypPayLoading.hide();
         var err = new Error(data.error || "Checkout failed");
         err.code = data.code || (res.status === 503 ? "COMMERCE_DB_NETWORK" : undefined);
         throw err;
       }
-      global.location.href = data.url;
+      if (global.nawalHypPayLoading) global.nawalHypPayLoading.show("redirect");
+      global.location.assign(data.url);
     }
 
     function handleReturnQuery() {
@@ -350,6 +353,7 @@
         closeModal();
         showSuccess(t(cfg.successMessageKey || "events_sh_register_success"));
       } catch (err) {
+        if (global.nawalHypPayLoading) global.nawalHypPayLoading.hide();
         console.error(err);
         if (err.code === "COMMERCE_DB_NOT_READY") {
           alert(t("event_checkout_db_not_ready"));
