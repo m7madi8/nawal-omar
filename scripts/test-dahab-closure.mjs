@@ -70,8 +70,8 @@ assert.equal(RETREAT_CATALOG.zanzibar.bookingStatus, BOOKING_STATUS.CLOSED, 'Zan
 // ---- Helper: pure behaviour ----------------------------------------------------------
 assert.deepEqual(
   [...GUARDED_RETREAT_IDS],
-  ['dahab', 'wadi-rum', 'space-to-return'],
-  'Guard scope includes Dahab, Wadi Rum, and Space to Return',
+  ['dahab', 'wadi-rum', 'space-to-return', 'new-year-features'],
+  'Guard scope includes Dahab, Wadi Rum, Space to Return, and New Year Features',
 );
 
 assert.equal(findClosedRetreatForRequestSource('dahab-retreat-reserve')?.id, 'dahab');

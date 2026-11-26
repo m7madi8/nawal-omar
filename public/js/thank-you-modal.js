@@ -222,19 +222,31 @@
   function hookFetch() {
     if (!global.fetch || global.fetch.__nyThankYou) return;
     var nativeFetch = global.fetch.bind(global);
+    function cancelPendingThanks() {
+      if (openTimer) {
+        window.clearTimeout(openTimer);
+        openTimer = 0;
+      }
+      hide();
+    }
+
     function wrappedFetch(input, init) {
       var tracked = isTrackedSubmit(input, init) && !thanksGloballyDisabled();
       var name = tracked ? readName(input, init) : "";
       return nativeFetch(input, init).then(function (res) {
         if (!tracked || !res.ok) return res;
         var url = requestUrl(input);
+        // Paid checkout: never thank before Hyp/Stripe; cancel any premature modal.
         if (/\/api\/shop\/order/.test(url) || /\/api\/commerce\/checkout/.test(url)) {
           return shouldDeferThanksUntilPaymentComplete(res).then(function (defer) {
-            if (!defer) show({ name: name });
+            if (defer) cancelPendingThanks();
+            else show({ name: name });
             return res;
           });
         }
-        show({ name: name });
+        // /api/retreat-request: do not auto-thank. Paid retreats (STR, NYF, Wadi Rum)
+        // save the request then open Hyp — thank-you belongs on /payment/thanks only.
+        // Free flows (private sessions, feedback, health, Dahab) call nawalThankYou.show().
         return res;
       });
     }

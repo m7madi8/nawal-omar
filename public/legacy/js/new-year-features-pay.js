@@ -1,7 +1,15 @@
 (function () {
-  var PRICE_ILS = 595;
-  var ITEM_ID = 'new-year-features';
   var STORAGE_KEY = 'nawal.newYearFeatures.customer';
+
+  function checkoutConfig() {
+    var form = document.getElementById('nyfRegisterForm');
+    var price = form ? parseInt(form.getAttribute('data-nyf-price-ils'), 10) : NaN;
+    var itemId = form ? String(form.getAttribute('data-nyf-item-id') || '').trim() : '';
+    return {
+      PRICE_ILS: Number.isFinite(price) && price > 0 ? price : 595,
+      ITEM_ID: itemId || 'new-year-features',
+    };
+  }
 
   var paymentState = { hypLive: false, loaded: false };
 
@@ -129,6 +137,7 @@
   }
 
   async function startCheckout(customer, statusEl, btn) {
+    var cfg = checkoutConfig();
     var errMsg = validateCustomer(customer);
     if (errMsg) {
       setStatus(statusEl, errMsg, true);
@@ -155,9 +164,10 @@
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
           commerceType: 'retreat',
-          itemId: ITEM_ID,
+          itemId: cfg.ITEM_ID,
           payment: 'hyp',
-          chargeAmount: PRICE_ILS,
+          paymentPlan: 'full',
+          chargeAmount: cfg.PRICE_ILS,
           retreatRequestId: customer.requestId || '',
           hypPayMethod:
             (window.nawalHypPayMethods && window.nawalHypPayMethods.getSelected(document)) ||
@@ -228,7 +238,12 @@
   }
 
   window.nyfRetreatPay = {
-    PRICE_ILS: PRICE_ILS,
+    getPriceIls: function () {
+      return checkoutConfig().PRICE_ILS;
+    },
+    getItemId: function () {
+      return checkoutConfig().ITEM_ID;
+    },
     loadPaymentOptions: loadPaymentOptions,
     isCardCheckoutAvailable: cardCheckoutAvailable,
     startCheckout: startCheckout,

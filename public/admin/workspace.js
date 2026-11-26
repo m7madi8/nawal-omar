@@ -95,7 +95,7 @@
   var OWNER_ONLY_VIEWS = ['staff', 'settings'];
   var STAFF_PERMISSIONS = [
     { id: 'overview', label: 'Overview', hint: 'Dashboard snapshot' },
-    { id: 'local-retreats', label: 'Local Retreats', hint: 'Local programs close to home (e.g. Space to Return)' },
+    { id: 'local-retreats', label: 'Local Retreats', hint: 'Local programs (Space to Return, Features of a New Year)' },
     { id: 'retreats', label: 'Trips', hint: 'International retreat reservations' },
     { id: 'events', label: 'Events', hint: 'Events and classes' },
     { id: 'private-sessions', label: 'Private Sessions', hint: 'Private yoga, sound healing, ice bath' },
@@ -116,6 +116,7 @@
     'ice-bath-registration': 'Ice Bath Day Retreat',
     'wadi-rum-registration': 'Registration | Wadi Rum Desert Retreat',
     'space-to-return-registration': 'A Space to Return | مساحة للعودة',
+    'new-year-features-registration': 'Features of a New Year | خلوة ملامح عامٍ جديد',
     'wadi-rum-health': 'Wadi Rum Health Form',
     'zanzibar-retreat-reserve': 'Zanzibar Retreat',
     'dahab-retreat-reserve': 'Dahab Retreat',
@@ -193,6 +194,16 @@
     'sound-healing': { id: 'sound-healing', name: 'Sound Healing', image: '/media/events/sound-healing-01.jpg' },
     'nature-chocolate': { id: 'nature-chocolate', name: 'Nature & Chocolate', image: '/media/events/nature-chocolate-hero.jpg' },
     'haifa-yoga': { id: 'haifa-yoga', name: 'Haifa Yoga', image: '/media/haifa/hero.jpg' },
+    'space-to-return': {
+      id: 'space-to-return',
+      name: 'A Space to Return',
+      image: '/media/local-retreats/a-space-to-return-card-cover.jpg',
+    },
+    'new-year-features': {
+      id: 'new-year-features',
+      name: 'Features of a New Year',
+      image: '/media/local-retreats/new-year-features/venue-lounge.jpg',
+    },
     'shop': { id: 'shop', name: 'Nawal Shop', image: '/media/products/nawal-prod.png' },
   };
 
@@ -207,6 +218,21 @@
       formPath: '/local-retreats/a-space-to-return#str-register',
       schedule: 'upcoming',
       hub: 'local-retreats',
+      startDate: '2026-11-28',
+      endDate: '2026-11-29',
+    },
+    {
+      id: 'new-year-features',
+      name: 'Features of a New Year | خلوة ملامح عامٍ جديد',
+      source: 'new-year-features-registration',
+      image: '/media/local-retreats/new-year-features/venue-lounge.jpg',
+      dates: '18 Dec 2026',
+      location: 'Villa Laline — Yarka',
+      formPath: '/local-retreats/new-year-features#nyf-register',
+      schedule: 'upcoming',
+      hub: 'local-retreats',
+      startDate: '2026-12-18',
+      endDate: '2026-12-18',
     },
     {
       id: 'wadi-rum',
@@ -321,10 +347,15 @@
       schedule: 'ongoing',
     },
   ];
-  var LOCAL_RETREAT_SOURCES = ['space-to-return-registration'];
+  var LOCAL_RETREAT_SOURCES = [
+    'space-to-return-registration',
+    'new-year-features-registration',
+  ];
+  var LOCAL_RETREAT_IDS = ['space-to-return', 'new-year-features'];
   var RETREAT_SOURCES = [
     'wadi-rum-registration',
     'space-to-return-registration',
+    'new-year-features-registration',
     'zanzibar-retreat-reserve',
     'dahab-retreat-reserve',
   ];
@@ -2717,6 +2748,15 @@
       '></textarea></div><div><label class="admin-label" for="contentStrAr">Arabic (content.ar.json)</label><textarea id="contentStrAr" class="admin-textarea" rows="14" spellcheck="false" dir="rtl"' +
       (canWrite ? '' : ' readonly') +
       '></textarea></div></div></section>' +
+      '<section class="admin-panel" id="contentNyfPanel" hidden><div class="admin-panel__head"><h2>Features of a New Year — page copy</h2><p class="admin-muted">Bilingual JSON served from <code>content/local-retreats/new-year-features/</code>. Full-day price (595 ₪) and Hyp checkout remain in the commerce catalog.</p></div>' +
+      (canWrite
+        ? '<div class="admin-page-actions" style="margin-bottom:12px"><button type="button" class="admin-btn admin-btn--primary" id="contentNyfSave">Save copy</button><span class="admin-muted" id="contentNyfSaveStatus"></span></div>'
+        : '<p class="admin-muted">View only — owner or developer account required to save.</p>') +
+      '<div class="admin-settings-grid"><div><label class="admin-label" for="contentNyfEn">English (content.en.json)</label><textarea id="contentNyfEn" class="admin-textarea" rows="14" spellcheck="false"' +
+      (canWrite ? '' : ' readonly') +
+      '></textarea></div><div><label class="admin-label" for="contentNyfAr">Arabic (content.ar.json)</label><textarea id="contentNyfAr" class="admin-textarea" rows="14" spellcheck="false" dir="rtl"' +
+      (canWrite ? '' : ' readonly') +
+      '></textarea></div></div></section>' +
       '<div class="admin-settings-grid" style="margin-top:16px"><article class="admin-settings-card"><h3>' +
       ICONS.content +
       ' Feedback pages</h3><p>Post-experience links — responses in <a href="/admin/feedback">Feedback</a>.</p><p style="margin-top:10px"><a href="/feedback">/feedback</a></p></article><article class="admin-settings-card"><h3>Still code-managed</h3><p>Retreats hub teasers (2027), yoga pages, private session cards, homepage, and media paths are edited in the repo — not in this UI yet.</p></article></div>';
@@ -2727,6 +2767,7 @@
     var catalogPanel = root.querySelector('#contentCatalogPanel');
     var catalogRows = root.querySelector('#contentCatalogRows');
     var strPanel = root.querySelector('#contentStrPanel');
+    var nyfPanel = root.querySelector('#contentNyfPanel');
 
     function integrationLabel(integration) {
       if (integration === 'full') return 'Fully integrated';
@@ -2825,10 +2866,10 @@
           catalogRows.appendChild(block);
         }
         var tripRetreats = (result.data.retreats || []).filter(function (item) {
-          return item.id !== 'space-to-return';
+          return LOCAL_RETREAT_IDS.indexOf(item.id) === -1;
         });
         var localRetreatItems = (result.data.retreats || []).filter(function (item) {
-          return item.id === 'space-to-return';
+          return LOCAL_RETREAT_IDS.indexOf(item.id) !== -1;
         });
         renderGroup('Local retreats', 'retreat', localRetreatItems);
         renderGroup('Trips (international)', 'retreat', tripRetreats);
@@ -2906,6 +2947,67 @@
                   return;
                 }
                 if (saveStatus) saveStatus.textContent = payload.data.ready ? 'Saved — page ready.' : 'Saved — validation warning.';
+              })
+              .catch(function () {
+                saveBtn.disabled = false;
+                if (saveStatus) saveStatus.textContent = '';
+                alert('Save failed.');
+              });
+          });
+        }
+      })
+      .catch(function () {});
+
+    adminFetch('/api/admin/content/local-retreats/new-year-features')
+      .then(function (res) {
+        return res.json().then(function (data) {
+          return { ok: res.ok, data: data };
+        });
+      })
+      .then(function (result) {
+        if (!result.ok || !result.data || !result.data.content) return;
+        if (nyfPanel) nyfPanel.hidden = false;
+        var enEl = root.querySelector('#contentNyfEn');
+        var arEl = root.querySelector('#contentNyfAr');
+        if (enEl) enEl.value = JSON.stringify(result.data.content.en, null, 2);
+        if (arEl) arEl.value = JSON.stringify(result.data.content.ar, null, 2);
+        var saveBtn = root.querySelector('#contentNyfSave');
+        if (saveBtn) {
+          saveBtn.addEventListener('click', function () {
+            var saveStatus = root.querySelector('#contentNyfSaveStatus');
+            var enJson;
+            var arJson;
+            try {
+              enJson = JSON.parse(enEl.value);
+              arJson = JSON.parse(arEl.value);
+            } catch (e) {
+              alert('Invalid JSON: ' + (e.message || e));
+              return;
+            }
+            saveBtn.disabled = true;
+            if (saveStatus) saveStatus.textContent = 'Saving…';
+            adminFetch('/api/admin/content/local-retreats/new-year-features', {
+              method: 'PUT',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ en: enJson, ar: arJson }),
+            })
+              .then(function (res) {
+                return res.json().then(function (data) {
+                  return { ok: res.ok, data: data };
+                });
+              })
+              .then(function (payload) {
+                saveBtn.disabled = false;
+                if (!payload.ok) {
+                  if (saveStatus) saveStatus.textContent = '';
+                  alert((payload.data && payload.data.error) || 'Save failed.');
+                  return;
+                }
+                if (saveStatus) {
+                  saveStatus.textContent = payload.data.ready
+                    ? 'Saved — page ready.'
+                    : 'Saved — validation warning.';
+                }
               })
               .catch(function () {
                 saveBtn.disabled = false;
