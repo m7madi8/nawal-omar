@@ -104,7 +104,9 @@
         var errBody = await res.json().catch(function () {
           return {};
         });
-        throw new Error(errBody.error || 'Registration submit failed');
+        var err = new Error(errBody.error || 'Registration submit failed');
+        err.code = errBody.code || '';
+        throw err;
       }
       return payload;
     }
@@ -192,10 +194,17 @@
             statusEl.classList.add('is-error');
           }
         })
-        .catch(function () {
+        .catch(function (err) {
           if (window.nawalHypPayLoading) window.nawalHypPayLoading.hide();
           if (statusEl) {
-            statusEl.textContent = msg('error');
+            var pay = window.nyfRetreatPay;
+            var text = msg('error');
+            if (pay && pay.mapApiError) {
+              text = pay.mapApiError({ code: err && err.code, error: err && err.message }, false);
+            } else if (err && err.message) {
+              text = err.message;
+            }
+            statusEl.textContent = text;
             statusEl.classList.add('is-error');
           }
         })

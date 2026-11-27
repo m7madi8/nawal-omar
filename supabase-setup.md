@@ -24,6 +24,10 @@ create table if not exists public.retreat_requests (
   "freeNote" text,
   status text default 'pending'
 );
+
+-- Multi-date local retreats (e.g. Features of a New Year)
+alter table public.retreat_requests
+  add column if not exists retreat_date text;
 ```
 
 ## 2) RLS policies (public insert/select/update/delete)

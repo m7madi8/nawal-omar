@@ -23,6 +23,7 @@ export async function POST(request) {
     assertRetreatRequestSourceOpen(body?.source);
 
     const now = new Date().toISOString();
+    const retreatDate = String(body.retreatDate || body.retreat_date || '').trim();
     const row = {
       id: requiredString(body.id, 'id'),
       source: requiredString(body.source, 'source'),
@@ -41,8 +42,10 @@ export async function POST(request) {
       activities: Array.isArray(body.activities) ? body.activities : [],
       freeNote: String(body.freeNote || ''),
       status: String(body.status || 'pending'),
-      retreatDate: String(body.retreatDate || ''),
     };
+    if (retreatDate) {
+      row.retreat_date = retreatDate;
+    }
 
     if (body.bookingStatus) {
       let note = {};
@@ -60,10 +63,17 @@ export async function POST(request) {
     const inserted = await supabaseInsert(SUPABASE_TABLE_RETREAT_REQUESTS, row);
     return Response.json({ ok: true, id: inserted?.id || row.id });
   } catch (error) {
+    const code = error.code || 'SUBMIT_FAILED';
     const status =
-      error.code === 'INVALID_REQUEST' ? 400 : error.code === 'BOOKING_CLOSED' ? 409 : 500;
+      code === 'INVALID_REQUEST'
+        ? 400
+        : code === 'BOOKING_CLOSED'
+          ? 409
+          : code === 'COMMERCE_DB_SCHEMA' || code === 'COMMERCE_DB_NOT_READY'
+            ? 503
+            : 500;
     return Response.json(
-      { error: error.message || 'Could not save registration', code: error.code || 'SUBMIT_FAILED' },
+      { error: error.message || 'Could not save registration', code },
       { status },
     );
   }

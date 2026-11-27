@@ -259,5 +259,6 @@
     isCardCheckoutAvailable: cardCheckoutAvailable,
     startCheckout: startCheckout,
     refreshSubmitState: refreshSubmitState,
+    mapApiError: mapApiError,
   };
 })();
