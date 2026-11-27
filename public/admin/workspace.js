@@ -227,7 +227,7 @@
       source: 'new-year-features-registration',
       image: '/media/local-retreats/new-year-features/venue-lounge.jpg',
       dates: '18 Dec 2026',
-      location: 'Villa Laline — Yarka',
+      location: 'Yarka',
       formPath: '/local-retreats/new-year-features#nyf-register',
       schedule: 'upcoming',
       hub: 'local-retreats',

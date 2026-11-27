@@ -1,21 +1,21 @@
 {
   "hero": {
-    "dateDuration": "Friday 18 Dec 2026 or Saturday 19 Dec 2026 | 09:00–17:30 | Villa Laline, Yarka",
+    "dateDuration": "Friday 18 Dec 2026 or Saturday 19 Dec 2026 | 09:00–17:30 | Yarka",
     "subtitle": "A women's year-end retreat with Nawal Omar",
     "dateNote": "One experience, two dates. Choose the day that suits you best."
   },
   "intro": {
     "paragraphs": [
       "Before a new year begins — when did you last sit with yourself and ask: what do I want to make more space for in my life?",
-      "We meet at a private, elegant villa overlooking the Galilee. The morning opens with coffee, yoga and breath; part of the day is for the heated pool, jacuzzi and a beautiful lunch. In the afternoon you create your vision board for the year ahead, and we close with a deep Sound Healing session."
+      "We gather in Yarka for a full women’s day retreat. The morning opens with coffee, yoga and breath; we share a generous lunch and time to rest together. In the afternoon you create your vision board for the year ahead, and we close with a deep Sound Healing session."
     ]
   },
   "destination": {
-    "heading": "Venue | Villa Laline — Yarka",
-    "venueUrl": "https://www.rrr.co.il/villas/showCabin.asp?site=1069",
+    "heading": "Location | Yarka",
+    "venueUrl": "",
     "paragraphs": [
-      "Villa Laline combines elegance and privacy, with Galilee mountain views, a covered heated pool and a jacuzzi.",
-      "A limited women-only group — one full day to reconnect, between yoga, creative workshop and sound."
+      "Yarka — a calm setting for a women-only day of depth and connection.",
+      "A limited group — one full day to reconnect, between yoga, creative workshop and sound."
     ]
   },
   "journey": {
@@ -36,8 +36,8 @@
           },
           {
             "time": "11:00–13:00",
-            "title": "Villa time & luxury lunch",
-            "description": "Swim, relax or linger with the group at the villa. Then we gather for a generous lunch."
+            "title": "Rest & luxury lunch",
+            "description": "Time to relax and connect with the group. Then we gather for a generous lunch."
           },
           {
             "time": "13:00–15:30",
@@ -64,8 +64,7 @@
       "Morning welcome & light hospitality",
       "Intention & connection circle",
       "Yoga and conscious breath",
-      "Heated pool & jacuzzi at the villa",
-      "Luxury lunch",
+      "Generous lunch",
       "Vision Board workshop with materials",
       "Sound Healing session",
       "Closing circle — take your board home"

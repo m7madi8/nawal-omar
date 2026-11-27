@@ -185,7 +185,7 @@
             fullName: customer.fullName,
             phone: customer.phone,
             email: customer.email || '',
-            city: 'Yarka — Villa Laline',
+            city: 'Yarka',
           },
           cancelUrl: '/local-retreats/new-year-features?payment=failed',
         }),

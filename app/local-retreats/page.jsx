@@ -73,7 +73,7 @@ function buildLocalRetreatsHubHtml() {
           showNyfCard
             ? `<a href="/local-retreats/new-year-features" class="ny-door nyf-hub-card reveal" aria-labelledby="nyf-card-title">
           <div class="ny-door__media" aria-hidden="true">
-            <img class="str-hub-card__img nyf-hub-card__img" src="${NYF_IMAGES.cardCover}" alt="" width="1600" height="1200" loading="lazy" decoding="async" data-en-alt="${escAttr(NYF_TITLE.en)}" data-ar-alt="${escAttr(NYF_TITLE.ar)}">
+            <img class="str-hub-card__img nyf-hub-card__img" src="${NYF_IMAGES.cardCover}" alt="" width="1600" height="1200" loading="lazy" decoding="async" data-en-alt="${escAttr(NYF_TITLE.en + ', Yarka')}" data-ar-alt="${escAttr(NYF_TITLE.ar + ' — يركا')}">
           </div>
           <div class="ny-door__scrim" aria-hidden="true"></div>
           <span class="ny-door__num" aria-hidden="true">02</span>

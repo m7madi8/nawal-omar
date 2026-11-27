@@ -82,7 +82,7 @@
         fullName: fullName,
         phone: phone,
         age: '',
-        city: 'Villa Laline — Yarka',
+        city: 'Yarka',
         reason: dateLabel + ' day retreat',
         expectation: '',
         yogaExperience: '',
