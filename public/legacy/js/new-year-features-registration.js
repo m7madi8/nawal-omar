@@ -20,6 +20,7 @@
       var COPY = {
         required: { en: 'This field is required.', ar: 'لازم تعبّي هالحقل.' },
         phone: { en: 'Enter a valid phone number.', ar: 'اكتبي رقم موبايل/واتساب صح.' },
+        date_required: { en: 'Please select a retreat date.', ar: 'اختاري موعد الخلوة.' },
         sending: { en: 'Saving & opening payment…', ar: 'عم نحفظ ونفتح الدفع…' },
         payment_retry: {
           en: 'Registration saved — tap again to retry secure payment.',
@@ -64,9 +65,15 @@
       return phone;
     }
 
-    async function sendRegistration(fullName, phone, note) {
+    async function sendRegistration(fullName, phone, note, selectedDate) {
       var now = new Date();
       var retreatLabel = lang() === 'ar' ? 'خلوة ملامح عامٍ جديد' : 'Features of a New Year';
+      var dateLabel = '';
+      if (selectedDate === 'friday-2026-12-18') {
+        dateLabel = lang() === 'ar' ? 'الجمعة 18 ديسمبر 2026' : 'Friday 18 December 2026';
+      } else if (selectedDate === 'saturday-2026-12-19') {
+        dateLabel = lang() === 'ar' ? 'السبت 19 ديسمبر 2026' : 'Saturday 19 December 2026';
+      }
       var payload = {
         id: 'req-nyf-' + now.getTime(),
         source: 'new-year-features-registration',
@@ -76,7 +83,7 @@
         phone: phone,
         age: '',
         city: 'Villa Laline — Yarka',
-        reason: 'Friday 18 Dec 2026 day retreat',
+        reason: dateLabel + ' day retreat',
         expectation: '',
         yogaExperience: '',
         healthStatus: '',
@@ -85,6 +92,7 @@
         freeNote: note || 'New year features retreat · 595 ILS',
         status: 'pending',
         createdAt: now.toISOString(),
+        retreatDate: selectedDate,
       };
 
       var res = await fetch('/api/retreat-request', {
@@ -109,10 +117,13 @@
       e.preventDefault();
       setError('fullName', '');
       setError('phone', '');
+      setError('retreatDate', '');
 
       var fullName = document.getElementById('nyfName').value.trim();
       var phone = normalizePhone(document.getElementById('nyfPhone').value);
       var note = document.getElementById('nyfNote').value.trim();
+      var selectedDateInput = form.querySelector('input[name="retreatDate"]:checked');
+      var selectedDate = selectedDateInput ? selectedDateInput.value : '';
       var ok = true;
       if (!fullName) {
         setError('fullName', msg('required'));
@@ -120,6 +131,10 @@
       }
       if (!phone || phone.replace(/\D/g, '').length < 7) {
         setError('phone', msg('phone'));
+        ok = false;
+      }
+      if (!selectedDate) {
+        setError('retreatDate', msg('date_required'));
         ok = false;
       }
       if (!ok) return;
@@ -152,7 +167,7 @@
             submitBtn.removeAttribute('data-nyf-sending');
             return null;
           }
-          return sendRegistration(fullName, phone, note);
+          return sendRegistration(fullName, phone, note, selectedDate);
         })
         .then(function (saved) {
           if (!saved) return;

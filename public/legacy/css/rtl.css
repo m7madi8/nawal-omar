@@ -184,3 +184,8 @@
   background: transparent;
   color: var(--color-accent, #a67c52);
 }
+
+/* RTL for date cards */
+[dir="rtl"] .str-date-card__inner {
+  text-align: right;
+}

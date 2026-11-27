@@ -158,8 +158,14 @@
     if (window.nawalHypPayLoading) window.nawalHypPayLoading.show('opening');
 
     try {
+      var form = document.getElementById('nyfRegisterForm');
+      var selectedDateInput = form ? form.querySelector('input[name="retreatDate"]:checked') : null;
+      var selectedDate = selectedDateInput ? selectedDateInput.value : '';
+
       var notes = customer.requestId ? 'Registration request ' + customer.requestId : '';
       if (customer.note) notes = (notes ? notes + ' · ' : '') + customer.note;
+      if (selectedDate) notes = (notes ? notes + ' · ' : '') + 'Date: ' + selectedDate;
+
       var res = await fetch('/api/commerce/checkout', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
@@ -170,6 +176,7 @@
           paymentPlan: 'full',
           chargeAmount: cfg.PRICE_ILS,
           retreatRequestId: customer.requestId || '',
+          retreatDate: selectedDate,
           hypPayMethod:
             (window.nawalHypPayMethods && window.nawalHypPayMethods.getSelected(document)) ||
             'card',

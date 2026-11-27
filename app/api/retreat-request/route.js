@@ -41,6 +41,7 @@ export async function POST(request) {
       activities: Array.isArray(body.activities) ? body.activities : [],
       freeNote: String(body.freeNote || ''),
       status: String(body.status || 'pending'),
+      retreatDate: String(body.retreatDate || ''),
     };
 
     if (body.bookingStatus) {

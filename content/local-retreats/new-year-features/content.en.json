@@ -1,7 +1,8 @@
 {
   "hero": {
-    "dateDuration": "Friday 18 Dec 2026 | 09:00–17:30 | Villa Laline, Yarka",
-    "subtitle": "A women’s year-end retreat with Nawal Omar"
+    "dateDuration": "Friday 18 Dec 2026 or Saturday 19 Dec 2026 | 09:00–17:30 | Villa Laline, Yarka",
+    "subtitle": "A women's year-end retreat with Nawal Omar",
+    "dateNote": "One experience, two dates. Choose the day that suits you best."
   },
   "intro": {
     "paragraphs": [
@@ -21,7 +22,7 @@
     "days": [
       {
         "dayLabel": "Retreat day",
-        "dateLabel": "Friday 18 December 2026",
+        "dateLabel": "Friday 18 December 2026 or Saturday 19 December 2026",
         "items": [
           {
             "time": "09:00–10:00",
@@ -84,11 +85,28 @@
   "registration": {
     "heading": "Register",
     "paragraphs": [
-      "Book your place for Friday 18 Dec — places are limited to keep the experience intimate."
+      "Book your place — places are limited to keep the experience intimate. Choose your preferred date below."
     ],
     "submitLabel": {
-      "en": "Book your spot for Friday 18 Dec",
-      "ar": "احجزي مكانك لخلوة الجمعة 18.12"
+      "en": "Book your spot",
+      "ar": "احجزي مكانك"
+    },
+    "dateSelection": {
+      "heading": "Choose your retreat date",
+      "options": [
+        {
+          "id": "friday-2026-12-18",
+          "day": "Friday",
+          "date": "18 December 2026",
+          "time": "09:00–17:30"
+        },
+        {
+          "id": "saturday-2026-12-19",
+          "day": "Saturday",
+          "date": "19 December 2026",
+          "time": "09:00–17:30"
+        }
+      ]
     }
   },
   "cancellation": {
