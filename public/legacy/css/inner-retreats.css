@@ -34,12 +34,12 @@
 }
 
 .nyf-hub-card .nyf-hub-card__img {
-  object-position: center 55%;
+  object-position: center 38%;
 }
 
 @media (max-width: 767px) {
   .nyf-hub-card .nyf-hub-card__img {
-    object-position: center 45%;
+    object-position: center 32%;
   }
 }
 
