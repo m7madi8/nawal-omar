@@ -423,6 +423,41 @@
   text-shadow: 0 1px 18px rgba(0, 0, 0, 0.42);
 }
 
+.str-page--nyf .str-hero__media img.str-img--hero {
+  object-position: 50% 28%;
+}
+
+/* NYF — portrait-first framing across venue gallery */
+.str-page--nyf .str-gallery--tiles .str-gallery__item {
+  aspect-ratio: 3 / 4;
+  min-height: clamp(200px, 52vw, 420px);
+}
+
+.str-page--nyf .str-gallery--tiles .str-gallery__item--1 {
+  aspect-ratio: 4 / 5;
+  min-height: clamp(280px, 70vw, 520px);
+}
+
+.str-page--nyf .str-destination__hero {
+  aspect-ratio: 4 / 5;
+  max-height: min(75vh, 600px);
+}
+
+.str-page--nyf .str-destination__duo-item {
+  aspect-ratio: 3 / 4;
+  max-height: min(70vh, 480px);
+}
+
+.str-page--nyf .str-journey__media .str-journey__figure {
+  aspect-ratio: 3 / 4;
+  min-height: clamp(180px, 40vw, 360px);
+}
+
+.str-page--nyf .str-register__visual {
+  aspect-ratio: 3 / 4;
+  max-height: min(65vh, 440px);
+}
+
 /* NYF intro — portrait crop; keep head in frame */
 .str-page--nyf .str-intro__visual {
   aspect-ratio: 3 / 4;
@@ -455,7 +490,7 @@
   }
 
   .str-page--nyf .str-gallery--tiles .str-gallery__item {
-    aspect-ratio: 3 / 2;
+    aspect-ratio: 3 / 4;
     min-height: 0;
     border-radius: 0.75rem;
     background: var(--str-img-placeholder, rgba(0, 0, 0, 0.04));
@@ -463,7 +498,7 @@
 
   .str-page--nyf .str-gallery--tiles .str-gallery__item--1 {
     grid-column: auto;
-    aspect-ratio: 3 / 2;
+    aspect-ratio: 4 / 5;
     min-height: 0;
   }
 
@@ -473,14 +508,15 @@
   }
 
   .str-page--nyf .str-destination__duo-item {
-    aspect-ratio: 3 / 2;
+    aspect-ratio: 3 / 4;
     max-height: none;
     border-radius: 0.75rem;
   }
 
   .str-page--nyf .str-destination__hero {
     border-radius: 0.75rem;
-    max-height: min(48vh, 340px);
+    aspect-ratio: 4 / 5;
+    max-height: min(72vh, 520px);
   }
 
   .str-page--nyf .str-intro__visual {
