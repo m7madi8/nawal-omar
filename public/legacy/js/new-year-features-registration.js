@@ -69,10 +69,8 @@
       var now = new Date();
       var retreatLabel = lang() === 'ar' ? 'خلوة ملامح عامٍ جديد' : 'Features of a New Year';
       var dateLabel = '';
-      if (selectedDate === 'friday-2026-12-18') {
-        dateLabel = lang() === 'ar' ? 'الجمعة 18 ديسمبر 2026' : 'Friday 18 December 2026';
-      } else if (selectedDate === 'saturday-2026-12-19') {
-        dateLabel = lang() === 'ar' ? 'السبت 19 ديسمبر 2026' : 'Saturday 19 December 2026';
+      if (selectedDate === 'saturday-2026-12-26') {
+        dateLabel = lang() === 'ar' ? 'السبت 26 ديسمبر 2026' : 'Saturday 26 December 2026';
       }
       var payload = {
         id: 'req-nyf-' + now.getTime(),

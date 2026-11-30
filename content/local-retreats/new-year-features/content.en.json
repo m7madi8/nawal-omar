@@ -1,8 +1,8 @@
 {
   "hero": {
-    "dateDuration": "Friday 18 Dec 2026 or Saturday 19 Dec 2026 | 10:30–17:30 | Slowness — Kibbutz Moran",
+    "dateDuration": "Saturday 26 Dec 2026 | 10:30–17:30 | Slowness — Kibbutz Moran",
     "subtitle": "A women's year-end retreat with Nawal Omar",
-    "dateNote": "One experience, two dates. Choose the day that suits you best."
+    "dateNote": ""
   },
   "intro": {
     "paragraphs": [
@@ -24,7 +24,7 @@
     "days": [
       {
         "dayLabel": "Retreat day",
-        "dateLabel": "Friday 18 December 2026 or Saturday 19 December 2026",
+        "dateLabel": "Saturday 26 December 2026",
         "items": [
           {
             "time": "10:30–11:00",
@@ -86,7 +86,7 @@
   "registration": {
     "heading": "Register",
     "paragraphs": [
-      "Book your place — places are limited to keep the experience intimate. Choose your preferred date below."
+      "Book your place — places are limited to keep the experience intimate."
     ],
     "submitLabel": {
       "en": "Book your spot",
@@ -96,15 +96,9 @@
       "heading": "Choose your retreat date",
       "options": [
         {
-          "id": "friday-2026-12-18",
-          "day": "Friday",
-          "date": "18 December 2026",
-          "time": "10:30–17:30"
-        },
-        {
-          "id": "saturday-2026-12-19",
+          "id": "saturday-2026-12-26",
           "day": "Saturday",
-          "date": "19 December 2026",
+          "date": "26 December 2026",
           "time": "10:30–17:30"
         }
       ]
