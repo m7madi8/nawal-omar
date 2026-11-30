@@ -415,6 +415,14 @@
   }
 }
 
+/* NYF hero — subtitle + date note on photo (brown str-muted is hard to read) */
+.str-page--nyf .str-hero:not(.str-hero--tone) .str-hero__subtitle,
+.str-page--nyf .str-hero:not(.str-hero--tone) .str-hero__note {
+  color: #ffffff;
+  opacity: 0.96;
+  text-shadow: 0 1px 18px rgba(0, 0, 0, 0.42);
+}
+
 /* NYF intro — portrait crop; keep head in frame */
 .str-page--nyf .str-intro__visual {
   aspect-ratio: 3 / 4;

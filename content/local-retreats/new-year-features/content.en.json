@@ -1,6 +1,6 @@
 {
   "hero": {
-    "dateDuration": "Friday 18 Dec 2026 or Saturday 19 Dec 2026 | 09:00–17:30 | Slowness — Kibbutz Moran",
+    "dateDuration": "Friday 18 Dec 2026 or Saturday 19 Dec 2026 | 10:30–17:30 | Slowness — Kibbutz Moran",
     "subtitle": "A women's year-end retreat with Nawal Omar",
     "dateNote": "One experience, two dates. Choose the day that suits you best."
   },
@@ -27,32 +27,32 @@
         "dateLabel": "Friday 18 December 2026 or Saturday 19 December 2026",
         "items": [
           {
-            "time": "09:00–10:00",
+            "time": "10:30–11:00",
             "title": "Welcome & morning coffee",
             "description": "Coffee, hot drinks and a light morning welcome. Arrive at your own pace, meet the women in the group and ease into the day."
           },
           {
-            "time": "09:30–11:00",
+            "time": "11:00–12:30",
             "title": "Yoga, breath & intention for the day",
             "description": "Circle & ice-breaker\n\nWe open with a getting-to-know-you circle and a moment to set a personal intention for the day, then a yoga practice blending movement and breath — each woman moves at her own pace."
           },
           {
-            "time": "11:00–13:00",
+            "time": "12:30–14:00",
             "title": "Rest & luxury lunch",
             "description": "Time to relax and connect with the group. Then we gather for a generous lunch."
           },
           {
-            "time": "13:00–15:30",
+            "time": "14:00–16:15",
             "title": "Vision Board workshop",
             "description": "A vision board is images and words you choose to express what you want to make space for in the new year. You leave with clarity — and a board to take home.\n\nGuided visualisation, NLP-inspired prompts, then you choose images and words, design your board and write one small step to begin."
           },
           {
-            "time": "15:30–16:30",
+            "time": "16:15–17:00",
             "title": "Deep Sound Healing",
             "description": "A sound relaxation session: comfortable rest, tones and ringing bowls, with silence to absorb the day."
           },
           {
-            "time": "16:30–17:00",
+            "time": "17:00–17:30",
             "title": "Closing circle",
             "description": "A short closing circle. Share a word or takeaway if you wish. By 17:30 you leave with your vision board and the first step you chose."
           }
@@ -99,13 +99,13 @@
           "id": "friday-2026-12-18",
           "day": "Friday",
           "date": "18 December 2026",
-          "time": "09:00–17:30"
+          "time": "10:30–17:30"
         },
         {
           "id": "saturday-2026-12-19",
           "day": "Saturday",
           "date": "19 December 2026",
-          "time": "09:00–17:30"
+          "time": "10:30–17:30"
         }
       ]
     }
