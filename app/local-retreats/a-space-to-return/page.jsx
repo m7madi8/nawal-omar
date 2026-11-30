@@ -1,4 +1,6 @@
+import { redirect } from 'next/navigation';
 import LegacyPage from '@/components/LegacyPage';
+import { STR_PUBLIC_LISTED } from '@/lib/localRetreats/spaceToReturnCommerce.js';
 import { loadSpaceToReturnContent, isSpaceToReturnContentReady } from '@/lib/localRetreats/loadSpaceToReturnContent.js';
 import { renderSpaceToReturnHtml } from '@/lib/localRetreats/renderSpaceToReturnHtml.js';
 import { STR_IMAGES, STR_TITLE } from '@/lib/localRetreats/spaceToReturnImages.js';
@@ -8,6 +10,12 @@ import { buildLegacyRenderedHtml, PUBLIC_PAGE_DEFAULTS } from '@/lib/publicPage.
 export const revalidate = 0;
 
 export function generateMetadata() {
+  if (!STR_PUBLIC_LISTED) {
+    return {
+      title: 'Local Retreats | Nawal Yoga',
+      robots: { index: false, follow: false },
+    };
+  }
   const content = loadSpaceToReturnContent();
   const ready = isSpaceToReturnContentReady(content);
   return {
@@ -34,6 +42,9 @@ const pendingHtml = `
 </main>`;
 
 export default function SpaceToReturnPage() {
+  if (!STR_PUBLIC_LISTED) {
+    redirect('/local-retreats');
+  }
   const content = loadSpaceToReturnContent();
   const ready = isSpaceToReturnContentReady(content);
   const pageHtml = ready ? renderSpaceToReturnHtml(content) : pendingHtml;

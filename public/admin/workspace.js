@@ -202,7 +202,7 @@
     'new-year-features': {
       id: 'new-year-features',
       name: 'Features of a New Year',
-      image: '/media/local-retreats/new-year-features/venue-lounge.jpg',
+      image: '/media/local-retreats/new-year-features/nyf-cover-lunch.jpg',
     },
     'shop': { id: 'shop', name: 'Nawal Shop', image: '/media/products/nawal-prod.png' },
   };
@@ -225,7 +225,7 @@
       id: 'new-year-features',
       name: 'Features of a New Year | خلوة ملامح عامٍ جديد',
       source: 'new-year-features-registration',
-      image: '/media/local-retreats/new-year-features/venue-lounge.jpg',
+      image: '/media/local-retreats/new-year-features/nyf-cover-lunch.jpg',
       dates: '18 Dec 2026',
       location: 'Yarka',
       formPath: '/local-retreats/new-year-features#nyf-register',

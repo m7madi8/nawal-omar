@@ -7,6 +7,7 @@ import {
   isNewYearFeaturesContentReady,
   loadNewYearFeaturesContent,
 } from '@/lib/localRetreats/loadNewYearFeaturesContent.js';
+import { STR_PUBLIC_LISTED } from '@/lib/localRetreats/spaceToReturnCommerce.js';
 import { buildLegacyRenderedHtml, PUBLIC_PAGE_DEFAULTS } from '@/lib/publicPage.js';
 
 export const revalidate = 0;
@@ -32,6 +33,10 @@ function buildLocalRetreatsHubHtml() {
   const nyfTeaserEn = nyfReady ? nyfContent.en.hero.dateDuration : '';
   const nyfTeaserAr = nyfReady ? nyfContent.ar.hero.dateDuration : '';
   const showNyfCard = nyfReady;
+  const showStrCard = STR_PUBLIC_LISTED && contentReady;
+  const doorSeq = (n) => String(n).padStart(2, '0');
+  let doorIndex = 0;
+  const nextDoorNum = () => doorSeq(++doorIndex);
 
   return `
 <main class="ny-inner ny-world inner-retreats-hub">
@@ -52,31 +57,31 @@ function buildLocalRetreatsHubHtml() {
     <div class="container">
       <h2 id="local-retreats-programs-heading" class="retreats-hub-section-title" data-en="Programs" data-ar="البرامج">Programs</h2>
       <div class="ny-door-grid">
-        <a href="/local-retreats/a-space-to-return" class="ny-door str-hub-card reveal" aria-labelledby="str-card-title">
+        ${
+          showStrCard
+            ? `<a href="/local-retreats/a-space-to-return" class="ny-door str-hub-card reveal" aria-labelledby="str-card-title">
           <div class="ny-door__media" aria-hidden="true">
             <img class="str-hub-card__img" src="${STR_IMAGES.cardCover}" alt="" width="1600" height="1200" loading="lazy" decoding="async" data-en-alt="${escAttr(STR_TITLE.en)}" data-ar-alt="${escAttr(STR_TITLE.ar)}">
           </div>
           <div class="ny-door__scrim" aria-hidden="true"></div>
-          <span class="ny-door__num" aria-hidden="true">01</span>
+          <span class="ny-door__num" aria-hidden="true">${nextDoorNum()}</span>
           <div class="ny-door__copy">
             <span class="eyebrow" data-en="Local retreat" data-ar="خلوة محلية">Local retreat</span>
             <h2 id="str-card-title" class="ny-door__title" data-en="${escAttr(STR_TITLE.en)}" data-ar="${escAttr(STR_TITLE.ar)}">${STR_TITLE.en}</h2>
-            ${
-              contentReady
-                ? `<p class="ny-door__text" data-en="${escAttr(cardTeaserEn)}" data-ar="${escAttr(cardTeaserAr)}">${cardTeaserEn}</p>`
-                : ''
-            }
+            <p class="ny-door__text" data-en="${escAttr(cardTeaserEn)}" data-ar="${escAttr(cardTeaserAr)}">${cardTeaserEn}</p>
             <span class="ny-door__cta" data-en="Explore the retreat" data-ar="استكشفي الخلوة">Explore the retreat</span>
           </div>
-        </a>
+        </a>`
+            : ''
+        }
         ${
           showNyfCard
             ? `<a href="/local-retreats/new-year-features" class="ny-door nyf-hub-card reveal" aria-labelledby="nyf-card-title">
           <div class="ny-door__media" aria-hidden="true">
-            <img class="str-hub-card__img nyf-hub-card__img" src="${NYF_IMAGES.cardCover}" alt="" width="1600" height="1200" loading="lazy" decoding="async" data-en-alt="${escAttr(NYF_TITLE.en + ', Yarka')}" data-ar-alt="${escAttr(NYF_TITLE.ar + ' — يركا')}">
+            <img class="str-hub-card__img nyf-hub-card__img" src="${NYF_IMAGES.cardCover}" alt="" width="1600" height="1200" loading="lazy" decoding="async" data-en-alt="${escAttr(NYF_TITLE.en + ', Slowness — Kibbutz Moran')}" data-ar-alt="${escAttr(NYF_TITLE.ar + ' — Slowness — Kibbutz Moran')}">
           </div>
           <div class="ny-door__scrim" aria-hidden="true"></div>
-          <span class="ny-door__num" aria-hidden="true">02</span>
+          <span class="ny-door__num" aria-hidden="true">${nextDoorNum()}</span>
           <div class="ny-door__copy">
             <span class="eyebrow" data-en="Local retreat · Women only" data-ar="خلوة محلية · نسائية">Local retreat · Women only</span>
             <h2 id="nyf-card-title" class="ny-door__title" data-en="${escAttr(NYF_TITLE.en)}" data-ar="${escAttr(NYF_TITLE.ar)}">${NYF_TITLE.en}</h2>
