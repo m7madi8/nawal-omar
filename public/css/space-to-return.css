@@ -950,10 +950,28 @@
   letter-spacing: 0.02em;
 }
 
-.str-hero__sold-badge {
+.str-hero:not(.str-hero--tone) .str-hero__actions .str-hero__sold-badge {
   margin-bottom: 0;
-  text-transform: none;
+  min-height: 46px;
+  padding: 0.9em 1.8em;
+  border: 1px solid #a63d33;
+  border-radius: 999px;
+  font-size: var(--fs-small, 0.875rem);
+  font-weight: 600;
   letter-spacing: 0.02em;
+  text-transform: none;
+  color: #fff;
+  background: #a63d33;
+  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.28);
+  cursor: default;
+  pointer-events: none;
+}
+
+.str-hero:not(.str-hero--tone) .str-hero__actions .str-hero__sold-badge:hover {
+  transform: none;
+  color: #fff;
+  background: #a63d33;
+  border-color: #a63d33;
 }
 
 .str-form__sold-out {
