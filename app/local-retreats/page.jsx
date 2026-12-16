@@ -7,6 +7,7 @@ import {
   isNewYearFeaturesContentReady,
   loadNewYearFeaturesContent,
 } from '@/lib/localRetreats/loadNewYearFeaturesContent.js';
+import { isNewYearFeaturesRegistrationOpen } from '@/lib/localRetreats/renderNewYearFeaturesHtml.js';
 import { STR_PUBLIC_LISTED } from '@/lib/localRetreats/spaceToReturnCommerce.js';
 import { buildLegacyRenderedHtml, PUBLIC_PAGE_DEFAULTS } from '@/lib/publicPage.js';
 
@@ -32,6 +33,7 @@ function buildLocalRetreatsHubHtml() {
   const nyfReady = isNewYearFeaturesContentReady(nyfContent);
   const nyfTeaserEn = nyfReady ? nyfContent.en.hero.dateDuration : '';
   const nyfTeaserAr = nyfReady ? nyfContent.ar.hero.dateDuration : '';
+  const nyfSoldOut = nyfReady && !isNewYearFeaturesRegistrationOpen();
   const showNyfCard = nyfReady;
   const showStrCard = STR_PUBLIC_LISTED && contentReady;
   const doorSeq = (n) => String(n).padStart(2, '0');
@@ -84,9 +86,10 @@ function buildLocalRetreatsHubHtml() {
           <span class="ny-door__num" aria-hidden="true">${nextDoorNum()}</span>
           <div class="ny-door__copy">
             <span class="eyebrow" data-en="Local retreat · Women only" data-ar="خلوة محلية · نسائية">Local retreat · Women only</span>
+            ${nyfSoldOut ? '<span class="str-sold-badge ny-door__sold" data-en="Fully booked" data-ar="العدد اكتمل">Fully booked</span>' : ''}
             <h2 id="nyf-card-title" class="ny-door__title" data-en="${escAttr(NYF_TITLE.en)}" data-ar="${escAttr(NYF_TITLE.ar)}">${NYF_TITLE.en}</h2>
             <p class="ny-door__text" data-en="${escAttr(nyfTeaserEn)}" data-ar="${escAttr(nyfTeaserAr)}">${nyfTeaserEn}</p>
-            <span class="ny-door__cta" data-en="Explore the retreat" data-ar="استكشفي الخلوة">Explore the retreat</span>
+            <span class="ny-door__cta" data-en="${nyfSoldOut ? 'View details' : 'Explore the retreat'}" data-ar="${nyfSoldOut ? 'التفاصيل' : 'استكشفي الخلوة'}">${nyfSoldOut ? 'View details' : 'Explore the retreat'}</span>
           </div>
         </a>`
             : ''

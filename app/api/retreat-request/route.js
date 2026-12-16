@@ -67,7 +67,7 @@ export async function POST(request) {
     const status =
       code === 'INVALID_REQUEST'
         ? 400
-        : code === 'BOOKING_CLOSED'
+        : code === 'BOOKING_CLOSED' || code === 'SOLD_OUT'
           ? 409
           : code === 'COMMERCE_DB_SCHEMA' || code === 'COMMERCE_DB_NOT_READY'
             ? 503

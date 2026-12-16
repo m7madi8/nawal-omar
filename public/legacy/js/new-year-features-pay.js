@@ -86,6 +86,9 @@
     if (code === 'BOOKING_CLOSED') {
       return lang() === 'ar' ? 'التسجيل مغلق حالياً.' : 'Registration is currently closed.';
     }
+    if (code === 'SOLD_OUT') {
+      return lang() === 'ar' ? 'اكتمل العدد — التسجيل مغلق.' : 'Fully booked — registration is closed.';
+    }
     if (code === 'COMMERCE_DB_NETWORK' || code === 'HYP_NETWORK' || code === 'HYP_SIGN_FAILED') {
       return t('gateway_error');
     }

@@ -3,7 +3,10 @@ import {
   loadNewYearFeaturesContent,
   isNewYearFeaturesContentReady,
 } from '@/lib/localRetreats/loadNewYearFeaturesContent.js';
-import { renderNewYearFeaturesHtml } from '@/lib/localRetreats/renderNewYearFeaturesHtml.js';
+import {
+  isNewYearFeaturesRegistrationOpen,
+  renderNewYearFeaturesHtml,
+} from '@/lib/localRetreats/renderNewYearFeaturesHtml.js';
 import { NYF_IMAGES, NYF_TITLE } from '@/lib/localRetreats/newYearFeaturesImages.js';
 import { buildLegacyRenderedHtml, PUBLIC_PAGE_DEFAULTS } from '@/lib/publicPage.js';
 
@@ -38,6 +41,7 @@ const pendingHtml = `
 export default function NewYearFeaturesPage() {
   const content = loadNewYearFeaturesContent();
   const ready = isNewYearFeaturesContentReady(content);
+  const registrationOpen = ready && isNewYearFeaturesRegistrationOpen();
   const pageHtml = ready ? renderNewYearFeaturesHtml(content) : pendingHtml;
   const prebuiltHtml = buildLegacyRenderedHtml(pageHtml, { currentNav: 'local-retreats' });
 
@@ -47,18 +51,20 @@ export default function NewYearFeaturesPage() {
       dir={PUBLIC_PAGE_DEFAULTS.dir}
       bodyClassName=""
       styles={
-        ready
+        ready && registrationOpen
           ? ['/css/space-to-return.css', '/legacy/css/hyp-pay-methods.css']
           : ['/css/space-to-return.css']
       }
       scripts={
         ready
-          ? [
-              { src: '/legacy/js/i18n.js' },
-              { src: '/legacy/js/hyp-pay-method-picker.js' },
-              { src: '/legacy/js/new-year-features-pay.js' },
-              { src: '/legacy/js/new-year-features-registration.js' },
-            ]
+          ? registrationOpen
+            ? [
+                { src: '/legacy/js/i18n.js' },
+                { src: '/legacy/js/hyp-pay-method-picker.js' },
+                { src: '/legacy/js/new-year-features-pay.js' },
+                { src: '/legacy/js/new-year-features-registration.js' },
+              ]
+            : [{ src: '/legacy/js/i18n.js' }]
           : []
       }
       html={pageHtml}

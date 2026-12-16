@@ -34,6 +34,10 @@
           en: 'Card payment is temporarily unavailable. Please contact Nawal on WhatsApp.',
           ar: 'الدفع بالبطاقة غير متاح حالياً. تواصلي مع نوال على واتساب.',
         },
+        sold_out: {
+          en: 'This retreat is fully booked — registration is closed.',
+          ar: 'اكتمل العدد — التسجيل مغلق.',
+        },
       };
       var l = lang();
       return (COPY[key] && COPY[key][l]) || '';
