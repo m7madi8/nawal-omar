@@ -97,6 +97,42 @@
   display: none;
 }
 
+/* Morocco — live landing page */
+.retreats-hub-cards .ny-door--live {
+  pointer-events: auto;
+  cursor: pointer;
+  -webkit-user-select: auto;
+  user-select: auto;
+  text-decoration: none;
+  color: inherit;
+}
+
+.retreats-hub-cards .ny-door--live:focus-visible {
+  outline: 2px solid rgba(255, 252, 248, 0.95);
+  outline-offset: 4px;
+}
+
+.retreats-hub-cards .ny-door--live .ny-door__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1rem;
+}
+
+.retreats-hub-cards .ny-door--live:hover .ny-door__cta {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: #fff;
+  color: #fff;
+}
+
+.retreats-hub-cards .ny-door--live:hover .ny-door__media img {
+  transform: scale(1.05);
+}
+
+.retreats-hub-cards .ny-door--live .ny-door__media img {
+  transition: transform 0.65s ease;
+}
+
 .retreats-hub-badge-2027 {
   top: 1.1rem;
   letter-spacing: 0.2em;

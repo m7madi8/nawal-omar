@@ -59,6 +59,9 @@ const INTAKE_SOURCES = [
   'feedback-ice',
   'shop-order',
   'private-sessions-page',
+  'morocco-registration',
+  'space-to-return-registration',
+  'new-year-features-registration',
 ];
 
 const MEDICAL_SOURCES = parseSourceArray('MEDICAL_SOURCES');

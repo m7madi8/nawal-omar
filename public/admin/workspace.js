@@ -120,6 +120,7 @@
     'wadi-rum-health': 'Wadi Rum Health Form',
     'zanzibar-retreat-reserve': 'Zanzibar Retreat',
     'dahab-retreat-reserve': 'Dahab Retreat',
+    'morocco-registration': 'Morocco 2027 · The Art of Becoming',
     'yoga-class-registration': 'Haifa Yoga',
     'yoga-class-request': 'Haifa Yoga',
     'sound-healing-registration': 'Sound Healing',
@@ -169,6 +170,7 @@
     'wadi-rum-health': 'wadi-rum',
     'zanzibar-retreat-reserve': 'zanzibar',
     'dahab-retreat-reserve': 'dahab',
+    'morocco-registration': 'morocco',
     'mountain-voice-registration': 'mountain-voice',
     'ice-bath-registration': 'ice-bath',
     'ice-bath-health': 'ice-bath',
@@ -204,7 +206,12 @@
       name: 'Features of a New Year',
       image: '/media/local-retreats/new-year-features/nyf-2026-meditation.jpg',
     },
-    'shop': { id: 'shop', name: 'Nawal Shop', image: '/media/products/nawal-prod.png' },
+    morocco: {
+      id: 'morocco',
+      name: 'Morocco 2027 · The Art of Becoming',
+      image: '/media/morocco/blackrhinoprivatetravel-20261104-0009.jpg',
+    },
+    shop: { id: 'shop', name: 'Nawal Shop', image: '/media/products/nawal-prod.png' },
   };
 
   var RETREAT_CATALOG = [
@@ -233,6 +240,18 @@
       hub: 'local-retreats',
       startDate: '2026-12-26',
       endDate: '2026-12-26',
+    },
+    {
+      id: 'morocco',
+      name: 'Morocco 2027 · The Art of Becoming',
+      source: 'morocco-registration',
+      image: '/media/morocco/blackrhinoprivatetravel-20261104-0009.jpg',
+      dates: 'May 2027',
+      location: 'Morocco',
+      formPath: '/retreats/morocco#mor-register',
+      schedule: 'upcoming',
+      startDate: '2027-05-01',
+      endDate: '2027-05-07',
     },
     {
       id: 'wadi-rum',
@@ -358,6 +377,7 @@
     'new-year-features-registration',
     'zanzibar-retreat-reserve',
     'dahab-retreat-reserve',
+    'morocco-registration',
   ];
   var TRIPS_RETREAT_SOURCES = RETREAT_SOURCES.filter(function (source) {
     return LOCAL_RETREAT_SOURCES.indexOf(source) === -1;
@@ -3168,6 +3188,7 @@
     'ice-bath-registration': 'Ice Bath day retreat booking',
     'ice-bath-health': 'Ice Bath health form',
     'dahab-retreat-reserve': 'Dahab retreat booking',
+    'morocco-registration': 'Morocco 2027 registration',
     'zanzibar-retreat-reserve': 'Zanzibar retreat booking',
     'mountain-voice-registration': "Nawal's Care form",
     'yoga-class-registration': 'Haifa Yoga booking',

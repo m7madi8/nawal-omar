@@ -1,0 +1,225 @@
+{
+  "hero": {
+    "eyebrow": "Morocco · May 2027",
+    "titleLine": "Between who I was and who I am becoming",
+    "titleEn": "The Art of Becoming",
+    "dates": "5 nights · 6 days",
+    "subtitle": "A journey to Morocco — and a deeper journey toward the woman within you.",
+    "badge": "Early Bird — first 10 registrations"
+  },
+  "about": {
+    "heading": "About the retreat",
+    "paragraphs": [
+      "How often do you live by expectation instead of real need? How often have you changed without giving yourself time to meet who you became?",
+      "In Morocco we step out of everyday rhythm — not to escape, but to return with new awareness. Six days weaving neuroscience, yoga, breath, somatic awareness, reflective writing, feminine wisdom, NLP-inspired tools, and authentic Moroccan cultural experiences.",
+      "A space to know yourself beyond roles and duties — to listen to your patterns and needs. We are not searching for a different woman, but making room for the one who already lives in you."
+    ]
+  },
+  "whyMorocco": {
+    "heading": "Why Morocco?",
+    "paragraphs": [
+      "Some places are not only visited — they are lived with every sense: Marrakech medina, Atlas quiet, bread in the air, tea and henna rituals passed between generations.",
+      "We will not watch from the outside. We draw close to culture, meet local hosts, and share pieces of daily life. Morocco is part of the retreat — not a backdrop. Leaving the familiar opens new ways to see ourselves."
+    ]
+  },
+  "venue": {
+    "heading": "Where we stay",
+    "paragraphs": [
+      "At the foothills of the Atlas in the Ourika Valley — a centre built for yoga, awareness, and wellbeing: traditional Moroccan architecture, olive trees, gardens, open air.",
+      "Authentic rooms, two yoga halls, rooftop views, pool, and rest spaces. We wake to nature, move and breathe in the morning, and close each day in stillness — with local hosts and the story of the land."
+    ]
+  },
+  "pillars": {
+    "heading": "What you will experience",
+    "items": [
+      { "title": "Yoga & somatic awareness", "description": "Strength, mobility, mindful movement, release — all levels welcome." },
+      { "title": "Neuroscience", "description": "Understand stress responses and patterns; practical tools for daily tension." },
+      { "title": "Breath & guided meditation", "description": "Presence and inner listening — practices you can keep after you return home." },
+      { "title": "Sound Healing", "description": "Two sound journeys for deep rest of body and mind." },
+      { "title": "Writing & NLP", "description": "Guided questions to explore beliefs and self-talk." },
+      { "title": "Feminine awareness", "description": "Needs, boundaries, and your relationship with your body — without comparison." }
+    ]
+  },
+  "culture": {
+    "heading": "Morocco as we live it",
+    "gallerySwipeHint": "Swipe right",
+    "items": [
+      { "title": "Marrakech", "description": "A full cultural day with a local guide — souks, architecture, time to explore and photograph." },
+      { "title": "Atlas Mountains", "description": "Mindful hiking between nature and villages." },
+      { "title": "Anima Garden", "description": "Art, colour, plants — inspiration for writing and reflection." },
+      { "title": "Traditional bread", "description": "Hands-on baking with local hosts." },
+      { "title": "Henna & Moroccan evening", "description": "Celebrating womanhood — traditions, colour, dress." }
+    ]
+  },
+  "program": {
+    "heading": "Retreat program",
+    "subheading": "Six days · six steps toward yourself",
+    "accordionLead": "Days 2–6 — tap to reveal the full schedule",
+    "days": [
+      {
+        "code": "DAY 01",
+        "theme": "Choosing myself",
+        "themeEn": "Arriving within",
+        "items": ["Welcome, transfers, rooms", "Gentle post-travel yoga", "Group dinner, opening circle", "Intention writing & grounding meditation"],
+        "question": "What do I need to leave behind to be fully here?"
+      },
+      {
+        "code": "DAY 02",
+        "theme": "The body that holds my story",
+        "themeEn": "Coming home to the body",
+        "items": ["Morning yoga & breath", "Atlas walking journey", "Neuroscience workshop & stress tools", "Dinner & first Sound Healing"],
+        "question": "What is my body trying to tell me when I listen?"
+      },
+      {
+        "code": "DAY 03",
+        "theme": "Curiosity for life",
+        "themeEn": "The art of being present",
+        "items": ["Yoga & breakfast", "Cultural day in Marrakech", "Free time to explore", "Return, dinner, sharing circle"],
+        "question": "When did I last look at life with wonder, not habit?"
+      },
+      {
+        "code": "DAY 04",
+        "theme": "Between who I was and who I am becoming",
+        "themeEn": "The art of becoming",
+        "items": ["Yoga & conscious breath", "Anima Garden & reflective writing", "Identity, beliefs & NLP workshop", "Dinner & second Sound Healing"],
+        "question": "Which parts of me did I choose — and which formed from what I lived?"
+      },
+      {
+        "code": "DAY 05",
+        "theme": "Celebrating who I am",
+        "themeEn": "Celebrating her",
+        "items": ["Feminine flow & feminine awareness workshop", "Bread-making experience", "Henna", "Moroccan dress evening & celebratory dinner"],
+        "question": "What changes when I make myself a priority?"
+      },
+      {
+        "code": "DAY 06",
+        "theme": "Returning with intention",
+        "themeEn": "Returning with intention",
+        "items": ["Final yoga & breakfast", "Closing ritual & letter to future self", "Daily practice plan", "Farewell & airport transfer"],
+        "question": "What will I carry home from this journey?"
+      }
+    ]
+  },
+  "takeaways": {
+    "heading": "What you take home",
+    "items": [
+      "Deeper self-knowledge and pattern awareness",
+      "Breath tools for daily stress",
+      "Writing & reflection exercises",
+      "A kinder relationship with your body",
+      "Bonds with women on their own paths",
+      "Authentic Moroccan cultural immersion"
+    ]
+  },
+  "forWhom": {
+    "heading": "Who is this for?",
+    "paragraphs": [
+      "Any woman who needs her own space away from daily duty; in transition; or seeking travel with meaning beyond tourism.",
+      "No prior yoga or meditation required. Come alone — you join a supportive women's circle.",
+      "This retreat is for wellbeing and self-discovery — not a substitute for medical or psychological treatment."
+    ]
+  },
+  "nawal": {
+    "heading": "Meet Nawal Omar",
+    "bio": "Nawal Omar — RN, MPH (Tel Aviv University), certified yoga teacher, and facilitator of breath, meditation, somatic work, and sound healing. She blends clinical and academic training with women's health and embodied practice. Through Nawal Yoga she has led local and international women's retreats, accompanying hundreds of women in journeys of knowledge, movement, and nature.",
+    "letterHeading": "A note from Nawal",
+    "letter": [
+      "I did not choose Morocco only as a new destination — I chose it because discovering the world can open doors to discovering ourselves.",
+      "I want you to live these days fully: learn, move, laugh, explore, rest — and feel how much life is still waiting for you.",
+      "May you return with more than memories: new insight, tools that stay with you, and more space for yourself in your life.",
+      "With love — see you in Morocco.",
+      "Nawal Omar"
+    ]
+  },
+  "pricing": {
+    "heading": "Investment",
+    "earlyBirdNote": "Exclusive early-bird pricing for the first 10 confirmed registrations — while rooms last.",
+    "perPerson": "Per person — full program",
+    "rooms": [
+      {
+        "id": "triple",
+        "name": "Triple room",
+        "earlyBird": 2190,
+        "listPrice": 2590,
+        "earlyBirdExclusive": true,
+        "note": "Early bird · first 10 spots"
+      },
+      {
+        "id": "double",
+        "name": "Double room · private bath",
+        "earlyBird": 2650,
+        "listPrice": 2950,
+        "earlyBirdExclusive": true,
+        "note": "Early bird · first 10 spots"
+      },
+      {
+        "id": "single",
+        "name": "Single room · private bath",
+        "earlyBird": 3150,
+        "listPrice": 3550,
+        "earlyBirdExclusive": true,
+        "note": "Early bird · first 10 spots"
+      }
+    ],
+    "includesHeading": "Included",
+    "includes": [
+      "5 nights / 6 days · meals per arrival & departure schedule",
+      "Fruit, coffee, tea, herbal tea",
+      "Group airport transfers & all program transport",
+      "Yoga & equipment · breath & meditation · 2 Sound Healing sessions",
+      "Neuroscience, feminine awareness, writing & NLP workshops",
+      "Marrakech with guide · Atlas walk · Anima · bread · henna evening",
+      "Opening & closing rituals · Nawal Yoga team throughout",
+      "Taxes included"
+    ],
+    "excludesHeading": "Not included",
+    "excludes": [
+      "International flights",
+      "Entry visa",
+      "Health & travel insurance",
+      "Personal expenses & shopping",
+      "Optional activities outside the program"
+    ],
+    "travelHeading": "Flights & visa",
+    "travel": "After registration, the Nawal Yoga team guides your travel prep: suitable flights, booking tips, arrival windows, and visa steps. You book flights and visa independently — we walk you through it."
+  },
+  "registration": {
+    "heading": "Booking & payment",
+    "paragraphs": [
+      "Your place is confirmed with a non-refundable first deposit; the remaining balance is due before the retreat — we share dates and payment details after you register.",
+      "Places are limited; priority goes to first confirmed bookings."
+    ]
+  },
+  "cancellation": {
+    "heading": "Booking & cancellation policy",
+    "paragraphs": [
+      "If cancellation happens less than one month before the retreat date, no amount is refunded.",
+      "No-show for any reason: no refund.",
+      "Booking may be transferred to another participant only if you find a replacement and coordinate with Nawal Yoga in advance.",
+      "If the organiser cancels the retreat: full refund of amounts paid."
+    ]
+  },
+  "closing": {
+    "heading": "Maybe it is time for a different kind of journey",
+    "text": "Six days of knowledge, movement, culture, and human connection — and moments that bring you back to yourself.",
+    "kicker": "MOROCCO 2027 · THE ART OF BECOMING",
+    "scarcity": "Places are limited to keep the experience intimate.",
+    "cta": "Choose your room and begin"
+  },
+  "register": {
+    "button": "Register"
+  },
+  "form": {
+    "heading": "Register · request your place",
+    "intro": "Choose your room, enter your details, and pay the non-refundable deposit securely (Hyp — card, Apple Pay, Google Pay, bit). The remaining balance is due before the retreat.",
+    "roomLegend": "Room choice (required)",
+    "fullName": "Full name",
+    "phone": "Phone (WhatsApp)",
+    "email": "Email (optional)",
+    "city": "City / country",
+    "note": "Note (optional)",
+    "submit": "Register & pay deposit securely",
+    "trust": "Encrypted checkout · single payment for the deposit only · card, Apple Pay, Google Pay, bit",
+    "success": "Thank you — your request was received. We will contact you soon."
+  }
+}
