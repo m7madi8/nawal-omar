@@ -48,6 +48,7 @@
   min-height: 100%;
   object-fit: cover;
   object-position: center 40%;
+  image-rendering: auto;
 }
 
 .mor-hero__pattern {

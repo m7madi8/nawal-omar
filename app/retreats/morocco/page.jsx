@@ -13,7 +13,7 @@ export function generateMetadata() {
       'Women\'s Morocco retreat May 2027 — The Art of Becoming. Six days of yoga, neuroscience, culture, and self-discovery in the Atlas foothills with Nawal Omar.',
     openGraph: {
       title: 'Morocco 2027 · The Art of Becoming | Nawal Yoga',
-      images: [{ url: MOROCCO_IMAGES.hero.replace(/^\//, ''), width: 1600, height: 1067 }],
+      images: [{ url: MOROCCO_IMAGES.hero.replace(/^\//, ''), width: 1248, height: 830 }],
     },
   };
 }
