@@ -12,7 +12,7 @@ const html = `
     <div class="ny-world-hero__media retreats-hub-hero__media" aria-hidden="true">
       <img
         class="retreats-hub-hero__img"
-        src="/media/retreats/hub-hero.jpg"
+        src="/media/home/hero.jpg"
         alt=""
         width="1600"
         height="1067"
