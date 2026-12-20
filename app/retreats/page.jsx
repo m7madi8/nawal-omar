@@ -10,21 +10,17 @@ const html = `
 <main class="ny-inner ny-world retreats-hub">
   <section class="ny-world-hero" aria-labelledby="retreats-title">
     <div class="ny-world-hero__media retreats-hub-hero__media" aria-hidden="true">
-      <picture class="retreats-hub-hero__picture">
-        <source
-          media="(min-width: 768px)"
-          srcset="/media/zanzibar/Mvuvi-Boutique-Resort---Kiwengwa.jpg"
-          type="image/jpeg"
-        >
-        <img
-          class="retreats-hub-hero__img"
-          src="/media/Shams+resto+28.webp"
-          alt=""
-          decoding="async"
-          fetchpriority="high"
-          sizes="100vw"
-        >
-      </picture>
+      <img
+        class="retreats-hub-hero__img"
+        src="/media/zanzibar/Mvuvi-Boutique-Resort---Kiwengwa.jpg"
+        alt=""
+        width="1600"
+        height="1067"
+        decoding="async"
+        fetchpriority="high"
+        data-en-alt="Retreat destination by the sea"
+        data-ar-alt="وجهة رحلة بجانب البحر"
+      >
     </div>
     <div class="ny-world-hero__scrim" aria-hidden="true"></div>
     <div class="ny-world-hero__inner container">
