@@ -10,17 +10,25 @@ const html = `
 <main class="ny-inner ny-world retreats-hub">
   <section class="ny-world-hero" aria-labelledby="retreats-title">
     <div class="ny-world-hero__media retreats-hub-hero__media" aria-hidden="true">
-      <img
-        class="retreats-hub-hero__img"
-        src="/media/home/hero.jpg"
-        alt=""
-        width="1600"
-        height="1067"
-        decoding="async"
-        fetchpriority="high"
-        data-en-alt="Retreat destination by the sea"
-        data-ar-alt="وجهة رحلة بجانب البحر"
-      >
+      <picture class="retreats-hub-hero__picture">
+        <source
+          media="(min-width: 768px)"
+          srcset="/media/retreats/hub-hero.jpg"
+          type="image/jpeg"
+        >
+        <img
+          class="retreats-hub-hero__img"
+          src="/media/Shams%2Bresto%2B28.webp"
+          alt=""
+          width="1600"
+          height="1067"
+          decoding="async"
+          fetchpriority="high"
+          sizes="100vw"
+          data-en-alt="Retreat destination by the sea"
+          data-ar-alt="وجهة رحلة بجانب البحر"
+        >
+      </picture>
     </div>
     <div class="ny-world-hero__scrim" aria-hidden="true"></div>
     <div class="ny-world-hero__inner container">
