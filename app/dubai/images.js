@@ -1,0 +1,1 @@
+export { DUBAI_IMAGES, resolveImageSlot } from '@/lib/dubai/images';

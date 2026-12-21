@@ -121,6 +121,7 @@
     'zanzibar-retreat-reserve': 'Zanzibar Retreat',
     'dahab-retreat-reserve': 'Dahab Retreat',
     'morocco-registration': 'Morocco 2027 · The Art of Becoming',
+    'dubai-registration': 'SHE AWAKENS · حين تستيقظ',
     'yoga-class-registration': 'Haifa Yoga',
     'yoga-class-request': 'Haifa Yoga',
     'sound-healing-registration': 'Sound Healing',
@@ -171,6 +172,7 @@
     'zanzibar-retreat-reserve': 'zanzibar',
     'dahab-retreat-reserve': 'dahab',
     'morocco-registration': 'morocco',
+    'dubai-registration': 'dubai',
     'mountain-voice-registration': 'mountain-voice',
     'ice-bath-registration': 'ice-bath',
     'ice-bath-health': 'ice-bath',
@@ -210,6 +212,11 @@
       id: 'morocco',
       name: 'Morocco 2027 · The Art of Becoming',
       image: '/media/morocco/blackrhinoprivatetravel-20261104-0009.jpg',
+    },
+    dubai: {
+      id: 'dubai',
+      name: 'SHE AWAKENS · حين تستيقظ',
+      image: '/media/dubai/luxeglamp-umm-al-quwain-luxa-terra-16x9-2400.avif',
     },
     shop: { id: 'shop', name: 'Nawal Shop', image: '/media/products/nawal-prod.png' },
   };
@@ -252,6 +259,18 @@
       schedule: 'upcoming',
       startDate: '2027-05-01',
       endDate: '2027-05-07',
+    },
+    {
+      id: 'dubai',
+      name: 'SHE AWAKENS · حين تستيقظ',
+      source: 'dubai-registration',
+      image: '/media/dubai/luxeglamp-umm-al-quwain-luxa-terra-16x9-2400.avif',
+      dates: '22–24 Jan 2027',
+      location: 'Umm Al Quwain, UAE',
+      formPath: '/register/dubai',
+      schedule: 'upcoming',
+      startDate: '2027-01-22',
+      endDate: '2027-01-24',
     },
     {
       id: 'wadi-rum',
@@ -378,6 +397,7 @@
     'zanzibar-retreat-reserve',
     'dahab-retreat-reserve',
     'morocco-registration',
+    'dubai-registration',
   ];
   var TRIPS_RETREAT_SOURCES = RETREAT_SOURCES.filter(function (source) {
     return LOCAL_RETREAT_SOURCES.indexOf(source) === -1;
@@ -3189,6 +3209,7 @@
     'ice-bath-health': 'Ice Bath health form',
     'dahab-retreat-reserve': 'Dahab retreat booking',
     'morocco-registration': 'Morocco 2027 registration',
+    'dubai-registration': 'SHE AWAKENS · Dubai registration',
     'zanzibar-retreat-reserve': 'Zanzibar retreat booking',
     'mountain-voice-registration': "Nawal's Care form",
     'yoga-class-registration': 'Haifa Yoga booking',

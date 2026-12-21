@@ -60,6 +60,7 @@ const INTAKE_SOURCES = [
   'shop-order',
   'private-sessions-page',
   'morocco-registration',
+  'dubai-registration',
   'space-to-return-registration',
   'new-year-features-registration',
 ];

@@ -45,23 +45,33 @@ const html = `
       <p class="retreats-hub-intro" data-en="Five retreats are taking shape in quiet—each with its own world, waiting to be revealed." data-ar="خمس رحلات تُصاغ في هدوء—كل واحدة بعالمها، في انتظار أن تُكشف.">Five retreats are taking shape in quiet—each with its own world, waiting to be revealed.</p>
 
       <div class="ny-door-grid ny-door-grid--feature retreats-hub-cards">
-        <article
-          class="ny-door ny-door--soon ny-door--teaser reveal"
-          aria-labelledby="wadi-rum-card-title"
-          data-en-label="Retreat coming in 2027 — display only, not open yet"
-          data-ar-label="ريتريت قادم في 2027 — للعرض فقط، غير متاح بعد"
+        <a
+          href="/dubai"
+          class="ny-door ny-door--teaser ny-door--live reveal"
+          aria-labelledby="dubai-card-title"
+          data-en-label="Upcoming retreat in 2027 — view the experience page"
+          data-ar-label="ريتريت قادم في 2027 — عرض صفحة التجربة"
         >
           <span class="ny-door__status retreats-hub-badge-2027" data-en="Coming in 2027" data-ar="قادمة في 2027">Coming in 2027</span>
           <div class="ny-door__media" aria-hidden="true">
-            <img src="/media/wadi-rum/cover.jpg" alt="" width="1600" height="1200" loading="lazy" decoding="async" style="object-position: center 60%;">
+            <img
+              src="/media/dubai/luxeglamp-umm-al-quwain-luxa-terra-16x9-2400.avif"
+              alt=""
+              width="2400"
+              height="1350"
+              decoding="async"
+              fetchpriority="high"
+              style="object-position: center 45%;"
+            >
           </div>
           <div class="ny-door__scrim" aria-hidden="true"></div>
           <div class="ny-door__copy">
-            <span class="eyebrow" data-en="Coming in 2027" data-ar="قادمة في 2027">Coming in 2027</span>
-            <h2 id="wadi-rum-card-title" class="ny-door__title" data-en="Wadi Rum Retreat" data-ar="ريتريت وادي رم">Wadi Rum Retreat</h2>
-            <p class="ny-door__text" data-en="A moonlit women&apos;s retreat in Wadi Rum with yoga, breathwork, healing circles, and desert rituals." data-ar="ريتريت نسائي تحت ضوء القمر في وادي رم — يوغا، تنفس، دوائر شفاء، وطقوس صحراوية.">A moonlit women's retreat in Wadi Rum with yoga, breathwork, healing circles, and desert rituals.</p>
+            <span class="eyebrow" data-en="Umm Al Quwain · 22–24 Jan 2027" data-ar="أم القيوين · 22 – 24 يناير 2027">Umm Al Quwain · 22–24 Jan 2027</span>
+            <h2 id="dubai-card-title" class="ny-door__title" data-en="SHE AWAKENS" data-ar="حين تستيقظ">SHE AWAKENS</h2>
+            <p class="ny-door__text" data-en="A three-day women&apos;s retreat in Umm Al Quwain — neuroscience, yoga, conscious breath, sound healing, and feminine awakening with Dr. Batoul Al-Khateb and Nawal Omar." data-ar="رحلةٌ إلى دماغكِ، حيث يبدأ فهمُ قلبكِ. علم الأعصاب · الجسد · الأنوثة · المودّة.">A three-day women's retreat in Umm Al Quwain — neuroscience, yoga, conscious breath, sound healing, and feminine awakening with Dr. Batoul Al-Khateb and Nawal Omar.</p>
+            <span class="ny-door__cta" data-en="View the retreat page" data-ar="عرض الصفحة">View the retreat page</span>
           </div>
-        </article>
+        </a>
 
         <a
           href="/retreats/morocco"
@@ -76,7 +86,7 @@ const html = `
               width="1600"
               height="1067"
               decoding="async"
-              fetchpriority="high"
+              loading="lazy"
               style="object-position: center 42%;"
             >
           </div>
@@ -90,42 +100,20 @@ const html = `
         </a>
 
         <article
-          class="ny-door ny-door--soon ny-door--teaser ny-door--horizon reveal reveal-delay-2"
-          aria-labelledby="horizon-retreat-title"
-          aria-describedby="horizon-retreat-note"
-          data-en-label="Upcoming retreat in 2027 — not open for booking yet"
-          data-ar-label="ريتريت قادم في 2027 — غير متاح للحجز بعد"
+          class="ny-door ny-door--soon ny-door--teaser reveal reveal-delay-2"
+          aria-labelledby="wadi-rum-card-title"
+          data-en-label="Retreat coming in 2027 — display only, not open yet"
+          data-ar-label="ريتريت قادم في 2027 — للعرض فقط، غير متاح بعد"
         >
           <span class="ny-door__status retreats-hub-badge-2027" data-en="Coming in 2027" data-ar="قادمة في 2027">Coming in 2027</span>
-          <div class="ny-door__media retreat-teaser-media horizon-media horizon-media--still" aria-hidden="true">
-            <img
-              class="retreat-teaser-media__slide"
-              src="/media/nuwieba/874305352.jpg"
-              alt=""
-              width="1600"
-              height="1067"
-              decoding="async"
-              loading="lazy"
-            >
+          <div class="ny-door__media" aria-hidden="true">
+            <img src="/media/wadi-rum/cover.jpg" alt="" width="1600" height="1200" loading="lazy" decoding="async" style="object-position: center 60%;">
           </div>
-          <div class="ny-door__scrim ny-door__scrim--horizon" aria-hidden="true"></div>
-          <div class="ny-door__copy horizon-copy">
-            <header class="horizon-copy__mast">
-              <p class="horizon-eyebrow" data-en="Coming in 2027" data-ar="قادمة في 2027">Coming in 2027</p>
-              <h3 id="horizon-retreat-title" class="horizon-headline">
-                <span class="horizon-headline__line" data-en="Between the Sea" data-ar="بين البحر">Between the Sea</span>
-                <span class="horizon-headline__line horizon-headline__line--amp" data-en="&amp; the Stars" data-ar="والنجوم">&amp; the Stars</span>
-              </h3>
-            </header>
-            <blockquote class="horizon-copy__verse">
-              <p class="horizon-poetry" lang="ar">
-                <span class="horizon-poetry__line">بعيدا عن ضجيج العالم، حيث يلتقي البحر بسكون الجبال، وتصبح أبسط اللحظات أجمل الذكريات...</span>
-                <span class="horizon-poetry__line">هناك تجربة جديدة نخبئها لك.</span>
-              </p>
-            </blockquote>
-            <footer class="horizon-copy__closing">
-              <p id="horizon-retreat-note" class="horizon-secondary" data-en="Somewhere between silence and freedom." data-ar="في مكان بين الصمت والحرية.">Somewhere between silence and freedom.</p>
-            </footer>
+          <div class="ny-door__scrim" aria-hidden="true"></div>
+          <div class="ny-door__copy">
+            <span class="eyebrow" data-en="Coming in 2027" data-ar="قادمة في 2027">Coming in 2027</span>
+            <h2 id="wadi-rum-card-title" class="ny-door__title" data-en="Wadi Rum Retreat" data-ar="ريتريت وادي رم">Wadi Rum Retreat</h2>
+            <p class="ny-door__text" data-en="A moonlit women&apos;s retreat in Wadi Rum with yoga, breathwork, healing circles, and desert rituals." data-ar="ريتريت نسائي تحت ضوء القمر في وادي رم — يوغا، تنفس، دوائر شفاء، وطقوس صحراوية.">A moonlit women's retreat in Wadi Rum with yoga, breathwork, healing circles, and desert rituals.</p>
           </div>
         </article>
 
