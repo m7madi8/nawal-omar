@@ -25,21 +25,43 @@ export function useDubaiMotion(enabled) {
     document.documentElement.classList.add('dx-lenis');
     gsap.registerPlugin(ScrollTrigger);
 
+    const coarsePointer = window.matchMedia('(pointer: coarse)').matches;
     const lenis = new Lenis({
-      lerp: 0.085,
-      smoothWheel: true,
+      lerp: coarsePointer ? 0.14 : 0.1,
+      smoothWheel: !coarsePointer,
       syncTouch: false,
-      touchMultiplier: 1.1,
-      wheelMultiplier: 0.95,
+      touchMultiplier: 1,
+      wheelMultiplier: 0.9,
+      overscroll: true,
     });
     window.__dxLenis = lenis;
 
+    ScrollTrigger.scrollerProxy(document.documentElement, {
+      scrollTop(value) {
+        if (arguments.length) {
+          lenis.scrollTo(value, { immediate: true });
+        }
+        return lenis.scroll;
+      },
+      getBoundingClientRect() {
+        return {
+          top: 0,
+          left: 0,
+          width: window.innerWidth,
+          height: window.innerHeight,
+        };
+      },
+    });
+
     lenis.on('scroll', ScrollTrigger.update);
+    const onStRefresh = () => lenis.resize();
+    ScrollTrigger.addEventListener('refresh', onStRefresh);
+
     const tickerFn = (time) => {
       lenis.raf(time * 1000);
     };
     gsap.ticker.add(tickerFn);
-    gsap.ticker.lagSmoothing(0);
+    gsap.ticker.lagSmoothing(500);
 
     const onAnchorClick = (e) => {
       const link = e.target.closest('a[href^="#dx-"]');
@@ -102,7 +124,7 @@ export function useDubaiMotion(enabled) {
               trigger: '.dx-hero',
               start: 'top top',
               end: 'bottom top',
-              scrub: 0.6,
+              scrub: 1.2,
             },
           },
         );
@@ -162,21 +184,6 @@ export function useDubaiMotion(enabled) {
           },
         );
 
-        gsap.fromTo(
-          img,
-          { yPercent: -5, scale: 1.06 },
-          {
-            yPercent: 5,
-            scale: 1.02,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: frame,
-              start: 'top bottom',
-              end: 'bottom top',
-              scrub: 0.85,
-            },
-          },
-        );
       });
 
       gsap.utils.toArray('.dx-hairline').forEach((line) => {
@@ -286,6 +293,8 @@ export function useDubaiMotion(enabled) {
 
     });
 
+    ScrollTrigger.refresh();
+
     window.dispatchEvent(new CustomEvent('dx-lenis-ready', { detail: { lenis } }));
 
     return () => {
@@ -297,6 +306,8 @@ export function useDubaiMotion(enabled) {
       gsap.ticker.remove(tickerFn);
       ctx.revert();
       ScrollTrigger.getAll().forEach((t) => t.kill());
+      ScrollTrigger.scrollerProxy(document.documentElement, {});
+      ScrollTrigger.removeEventListener('refresh', onStRefresh);
     };
   }, [enabled]);
 }

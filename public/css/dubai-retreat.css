@@ -649,10 +649,12 @@ body.dx-page .dx-hero__copy {
   width: min(1280px, 96vw);
   margin-inline: auto;
   margin-block: 1.75rem 0;
+  touch-action: pan-y;
 }
 
 .dx-gallery-rail {
   position: relative;
+  touch-action: pan-y;
 }
 
 .dx-gallery-scroll {
@@ -670,12 +672,6 @@ body.dx-page .dx-hero__copy {
   display: none;
   width: 0;
   height: 0;
-}
-
-.dx-gallery-scroll.is-dragging {
-  cursor: grabbing;
-  scroll-snap-type: none;
-  scroll-behavior: auto;
 }
 
 .dx-gallery-scroll:focus-visible {
@@ -775,41 +771,8 @@ body.dx-page .dx-hero__copy {
 }
 
 @media (max-width: 639px) {
-  .dx-gallery-scroll {
-    display: flex;
-    flex-wrap: nowrap;
-    gap: 0.4rem;
-    overflow-x: auto;
-    overflow-y: hidden;
-    scroll-snap-type: x mandatory;
-    scroll-padding-inline: 0.5rem;
-    padding-bottom: 0.35rem;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-    cursor: grab;
-    touch-action: pan-x;
-  }
-
-  .dx-gallery-scroll::-webkit-scrollbar {
-    display: none;
-  }
-
-  .dx-gallery-card {
-    flex: 0 0 52vw;
-    max-width: 14rem;
-    scroll-snap-align: start;
-  }
-
   .dx-gallery-wrap {
     --dx-gallery-h: clamp(14rem, 48vw, 17.5rem);
-  }
-
-  .dx-gallery-rail__dots {
-    display: flex;
-  }
-
-  .dx-gallery-rail__meter--desktop {
-    display: none;
   }
 }
 
@@ -888,10 +851,15 @@ body.dx-page .dx-hero__copy {
   color: rgba(252, 240, 222, 0.72);
 }
 
+.dx-reels__stage {
+  touch-action: pan-y;
+}
+
 .dx-reels__track {
   display: grid;
   gap: clamp(1.1rem, 3vw, 1.65rem);
   align-items: start;
+  touch-action: pan-y;
 }
 
 @media (min-width: 820px) {
@@ -902,31 +870,33 @@ body.dx-page .dx-hero__copy {
 
 @media (max-width: 819px) {
   .dx-reels__stage {
-    margin-inline: calc(50% - 50vw);
-    width: 100vw;
-    padding-inline: clamp(1rem, 4vw, 1.25rem);
+    margin-inline: 0;
+    width: 100%;
+    padding-inline: 0;
   }
 
   .dx-reels__track {
-    display: flex;
-    flex-wrap: nowrap;
-    gap: 0.85rem;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scroll-padding-inline: 1rem;
-    padding-bottom: 0.35rem;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    overflow: visible;
   }
+}
 
-  .dx-reels__track::-webkit-scrollbar {
-    display: none;
+@media (max-width: 520px) {
+  .dx-reels__track {
+    grid-template-columns: 1fr;
+    max-width: min(18rem, 100%);
+    margin-inline: auto;
   }
+}
 
-  .dx-reel {
-    flex: 0 0 min(74vw, 16.75rem);
-    scroll-snap-align: center;
-  }
+.dx-reel__frame,
+.dx-reel__video {
+  touch-action: pan-y;
+  pointer-events: auto;
+}
+
+.dx-reel__play {
+  touch-action: manipulation;
 }
 
 .dx-reel__frame {

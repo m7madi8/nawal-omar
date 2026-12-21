@@ -37,20 +37,48 @@ export function useDubaiPageUx() {
       });
     };
 
+    const sectionVisibility = new Map();
+    sections.forEach((el) => sectionVisibility.set(el.id, 0));
+    let activeNavId = null;
+    let hashTimer = 0;
+
+    const pickActiveSection = () => {
+      let bestId = null;
+      let bestRatio = 0;
+      sectionVisibility.forEach((ratio, id) => {
+        if (ratio > bestRatio) {
+          bestRatio = ratio;
+          bestId = id;
+        }
+      });
+      if (!bestId || bestRatio < 0.12) return;
+      if (bestId !== activeNavId) {
+        activeNavId = bestId;
+        dots.forEach((dot) => {
+          dot.classList.toggle('is-active', dot.getAttribute('data-dx-nav-dot') === bestId);
+        });
+      }
+      if (hashTimer) window.clearTimeout(hashTimer);
+      hashTimer = window.setTimeout(() => {
+        const next = `#${bestId}`;
+        if (window.location.hash !== next) {
+          history.replaceState(null, '', next);
+        }
+        hashTimer = 0;
+      }, 180);
+    };
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          const id = entry.target.id;
-          dots.forEach((dot) => {
-            dot.classList.toggle('is-active', dot.getAttribute('data-dx-nav-dot') === id);
-          });
-          if (entry.intersectionRatio > 0.35 && window.location.hash !== `#${id}`) {
-            history.replaceState(null, '', `#${id}`);
-          }
+          sectionVisibility.set(
+            entry.target.id,
+            entry.isIntersecting ? entry.intersectionRatio : 0,
+          );
         });
+        pickActiveSection();
       },
-      { rootMargin: `-${HEADER_OFFSET}px 0px -55% 0px`, threshold: [0.15, 0.35, 0.6] },
+      { rootMargin: `-${HEADER_OFFSET}px 0px -45% 0px`, threshold: [0, 0.15, 0.35, 0.55] },
     );
 
     sections.forEach((el) => observer.observe(el));
@@ -90,38 +118,19 @@ export function useDubaiPageUx() {
     };
     window.addEventListener('dx-lenis-ready', onLenisReady);
     if (window.__dxLenis) onLenisReady({ detail: { lenis: window.__dxLenis } });
+    const onNativeScroll = () => {
+      if (window.__dxLenis) return;
+      onScroll();
+    };
     lastY = readScrollY();
     onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-
-    const gallery = document.querySelector('[data-dx-gallery-scroll]');
-    const onGalleryKey = (e) => {
-      if (
-        !gallery ||
-        (!gallery.contains(document.activeElement) && document.activeElement !== gallery)
-      ) {
-        return;
-      }
-      const rtl = document.documentElement.dir === 'rtl';
-      const step = gallery.clientWidth * 0.72;
-      const prev = rtl ? step : -step;
-      const next = rtl ? -step : step;
-      if (e.key === 'ArrowLeft') {
-        gallery.scrollBy({ left: prev, behavior: 'smooth' });
-        e.preventDefault();
-      }
-      if (e.key === 'ArrowRight') {
-        gallery.scrollBy({ left: next, behavior: 'smooth' });
-        e.preventDefault();
-      }
-    };
-    window.addEventListener('keydown', onGalleryKey);
+    window.addEventListener('scroll', onNativeScroll, { passive: true });
 
     return () => {
-      window.removeEventListener('scroll', onScroll);
+      if (hashTimer) window.clearTimeout(hashTimer);
+      window.removeEventListener('scroll', onNativeScroll);
       window.removeEventListener('dx-lenis-ready', onLenisReady);
       lenisScrollOff?.();
-      window.removeEventListener('keydown', onGalleryKey);
       observer.disconnect();
       closingStickyObserver?.disconnect();
       document.body.classList.remove('dx-has-header', 'dx-closing-inview');
