@@ -632,17 +632,12 @@
       let currentLang = "en";
       let canDraw = false;
 
-      async function submitToSupabase() {
-        const supabaseUrl = (form.getAttribute("data-supabase-url") || "").trim().replace(/\/+$/, "");
-        const supabaseKey = (form.getAttribute("data-supabase-anon-key") || "").trim();
-        const table = (form.getAttribute("data-supabase-table") || "retreat_requests").trim();
-        if (!supabaseUrl || !supabaseKey || !table) return false;
-
+      async function submitViaApi() {
         const now = new Date();
         const payload = {
           id: "req-" + now.getTime(),
           source: "mountain-voice-registration",
-          retreatType: "Health Declaration",
+          retreatType: "Nawal's Care",
           submittedAt: now.toISOString(),
           fullName: (form.fullName && form.fullName.value || "").trim(),
           phone: (form.phone && form.phone.value || "").trim(),
@@ -673,16 +668,13 @@
           createdAt: now.toISOString()
         };
 
-        const response = await fetch(supabaseUrl + "/rest/v1/" + encodeURIComponent(table), {
+        const response = await fetch("/api/retreat-request", {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
-            "Accept": "application/json",
-            "apikey": supabaseKey,
-            "Authorization": "Bearer " + supabaseKey,
-            "Prefer": "return=representation"
+            Accept: "application/json"
           },
-          body: JSON.stringify([payload])
+          body: JSON.stringify(payload)
         });
 
         return response.ok;
@@ -944,7 +936,7 @@
         if (!validateStep(currentStep, true)) return;
         submitBtn.disabled = true;
         try {
-          const sent = await submitToSupabase();
+          const sent = await submitViaApi();
           if (!sent) {
             alert("Failed to send form. Please try again.");
             return;
