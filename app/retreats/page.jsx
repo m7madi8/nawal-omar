@@ -1,10 +1,45 @@
 import LegacyPage from '@/components/LegacyPage';
+import { DUBAI_PUBLIC_ENABLED } from '@/lib/dubai/public';
+
+const RETREAT_TEASER_COUNT_EN = DUBAI_PUBLIC_ENABLED ? 'Five' : 'Four';
+const RETREAT_TEASER_COUNT_AR = DUBAI_PUBLIC_ENABLED ? 'خمس' : 'أربع';
 
 export const metadata = {
   title: 'Retreats',
-  description:
-    'Nawal Yoga retreats — five journeys coming in 2027.',
+  description: `Nawal Yoga retreats — ${RETREAT_TEASER_COUNT_EN.toLowerCase()} journeys coming in 2027.`,
 };
+
+const dubaiHubCard = DUBAI_PUBLIC_ENABLED
+  ? `
+        <a
+          href="/dubai"
+          class="ny-door ny-door--teaser ny-door--live reveal"
+          aria-labelledby="dubai-card-title"
+          data-en-label="Upcoming retreat in 2027 — view the experience page"
+          data-ar-label="ريتريت قادم في 2027 — عرض صفحة التجربة"
+        >
+          <span class="ny-door__status retreats-hub-badge-2027" data-en="Coming in 2027" data-ar="قادمة في 2027">Coming in 2027</span>
+          <div class="ny-door__media" aria-hidden="true">
+            <img
+              src="/media/dubai/luxeglamp-umm-al-quwain-luxa-terra-16x9-2400.avif"
+              alt=""
+              width="2400"
+              height="1350"
+              decoding="async"
+              fetchpriority="high"
+              style="object-position: center 45%;"
+            >
+          </div>
+          <div class="ny-door__scrim" aria-hidden="true"></div>
+          <div class="ny-door__copy">
+            <span class="eyebrow" data-en="Umm Al Quwain · 22–24 Jan 2027" data-ar="أم القيوين · 22 – 24 يناير 2027">Umm Al Quwain · 22–24 Jan 2027</span>
+            <h2 id="dubai-card-title" class="ny-door__title" data-en="SHE AWAKENS" data-ar="حين تستيقظ">SHE AWAKENS</h2>
+            <p class="ny-door__text" data-en="A three-day women&apos;s retreat in Umm Al Quwain — neuroscience, yoga, conscious breath, sound healing, and feminine awakening with Dr. Batoul Al-Khateb and Nawal Omar." data-ar="رحلةٌ إلى دماغكِ، حيث يبدأ فهمُ قلبكِ. علم الأعصاب · الجسد · الأنوثة · المودّة.">A three-day women's retreat in Umm Al Quwain — neuroscience, yoga, conscious breath, sound healing, and feminine awakening with Dr. Batoul Al-Khateb and Nawal Omar.</p>
+            <span class="ny-door__cta" data-en="View the retreat page" data-ar="عرض الصفحة">View the retreat page</span>
+          </div>
+        </a>
+`
+  : '';
 
 const html = `
 <main class="ny-inner ny-world retreats-hub">
@@ -42,37 +77,10 @@ const html = `
   <section class="ny-section ny-world-list" aria-labelledby="retreats-upcoming-heading">
     <div class="container">
       <h2 id="retreats-upcoming-heading" class="retreats-hub-section-title" data-en="Coming in 2027" data-ar="قادمة في 2027">Coming in 2027</h2>
-      <p class="retreats-hub-intro" data-en="Five retreats are taking shape in quiet—each with its own world, waiting to be revealed." data-ar="خمس رحلات تُصاغ في هدوء—كل واحدة بعالمها، في انتظار أن تُكشف.">Five retreats are taking shape in quiet—each with its own world, waiting to be revealed.</p>
+      <p class="retreats-hub-intro" data-en="${RETREAT_TEASER_COUNT_EN} retreats are taking shape in quiet—each with its own world, waiting to be revealed." data-ar="${RETREAT_TEASER_COUNT_AR} رحلات تُصاغ في هدوء—كل واحدة بعالمها، في انتظار أن تُكشف.">${RETREAT_TEASER_COUNT_EN} retreats are taking shape in quiet—each with its own world, waiting to be revealed.</p>
 
       <div class="ny-door-grid ny-door-grid--feature retreats-hub-cards">
-        <a
-          href="/dubai"
-          class="ny-door ny-door--teaser ny-door--live reveal"
-          aria-labelledby="dubai-card-title"
-          data-en-label="Upcoming retreat in 2027 — view the experience page"
-          data-ar-label="ريتريت قادم في 2027 — عرض صفحة التجربة"
-        >
-          <span class="ny-door__status retreats-hub-badge-2027" data-en="Coming in 2027" data-ar="قادمة في 2027">Coming in 2027</span>
-          <div class="ny-door__media" aria-hidden="true">
-            <img
-              src="/media/dubai/luxeglamp-umm-al-quwain-luxa-terra-16x9-2400.avif"
-              alt=""
-              width="2400"
-              height="1350"
-              decoding="async"
-              fetchpriority="high"
-              style="object-position: center 45%;"
-            >
-          </div>
-          <div class="ny-door__scrim" aria-hidden="true"></div>
-          <div class="ny-door__copy">
-            <span class="eyebrow" data-en="Umm Al Quwain · 22–24 Jan 2027" data-ar="أم القيوين · 22 – 24 يناير 2027">Umm Al Quwain · 22–24 Jan 2027</span>
-            <h2 id="dubai-card-title" class="ny-door__title" data-en="SHE AWAKENS" data-ar="حين تستيقظ">SHE AWAKENS</h2>
-            <p class="ny-door__text" data-en="A three-day women&apos;s retreat in Umm Al Quwain — neuroscience, yoga, conscious breath, sound healing, and feminine awakening with Dr. Batoul Al-Khateb and Nawal Omar." data-ar="رحلةٌ إلى دماغكِ، حيث يبدأ فهمُ قلبكِ. علم الأعصاب · الجسد · الأنوثة · المودّة.">A three-day women's retreat in Umm Al Quwain — neuroscience, yoga, conscious breath, sound healing, and feminine awakening with Dr. Batoul Al-Khateb and Nawal Omar.</p>
-            <span class="ny-door__cta" data-en="View the retreat page" data-ar="عرض الصفحة">View the retreat page</span>
-          </div>
-        </a>
-
+${dubaiHubCard}
         <a
           href="/retreats/morocco"
           class="ny-door ny-door--teaser ny-door--live reveal reveal-delay-1"

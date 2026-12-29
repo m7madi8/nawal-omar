@@ -1,5 +1,7 @@
+import { notFound } from 'next/navigation';
 import LegacyPage from '@/components/LegacyPage';
 import { DUBAI_DEPOSIT_USD } from '@/lib/commerce/constants';
+import { DUBAI_PUBLIC_ENABLED } from '@/lib/dubai/public';
 
 export const metadata = {
   title: 'التسجيل | حين تستيقظ · SHE AWAKENS',
@@ -171,6 +173,8 @@ window.DUBAI_REG_I18N = {
 `;
 
 export default function DubaiRegisterPage() {
+  if (!DUBAI_PUBLIC_ENABLED) notFound();
+
   return (
     <LegacyPage
       lang="ar"

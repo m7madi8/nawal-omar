@@ -1,6 +1,8 @@
+import { notFound } from 'next/navigation';
 import DubaiRetreatClient from '@/components/dubai/DubaiRetreatClient';
 import { DUBAI_CONTENT } from '@/lib/dubai/content';
 import { DUBAI_IMAGES } from '@/lib/dubai/images';
+import { DUBAI_PUBLIC_ENABLED } from '@/lib/dubai/public';
 
 export const revalidate = 0;
 
@@ -22,5 +24,6 @@ export function generateMetadata() {
 }
 
 export default function DubaiRetreatPage() {
+  if (!DUBAI_PUBLIC_ENABLED) notFound();
   return <DubaiRetreatClient />;
 }
