@@ -15,6 +15,7 @@ const nextConfig = {
   },
   async rewrites() {
     return [
+      { source: '/retreats/inner-map', destination: '/inner-map/index.html' },
       { source: '/public/:path*', destination: '/:path*' },
     ];
   },

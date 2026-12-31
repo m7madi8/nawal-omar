@@ -1,8 +1,8 @@
 import LegacyPage from '@/components/LegacyPage';
 import { DUBAI_PUBLIC_ENABLED } from '@/lib/dubai/public';
 
-const RETREAT_TEASER_COUNT_EN = DUBAI_PUBLIC_ENABLED ? 'Five' : 'Four';
-const RETREAT_TEASER_COUNT_AR = DUBAI_PUBLIC_ENABLED ? 'خمس' : 'أربع';
+const RETREAT_TEASER_COUNT_EN = DUBAI_PUBLIC_ENABLED ? 'Six' : 'Five';
+const RETREAT_TEASER_COUNT_AR = DUBAI_PUBLIC_ENABLED ? 'ست' : 'خمس';
 
 export const metadata = {
   title: 'Retreats',
@@ -80,6 +80,33 @@ const html = `
       <p class="retreats-hub-intro" data-en="${RETREAT_TEASER_COUNT_EN} retreats are taking shape in quiet—each with its own world, waiting to be revealed." data-ar="${RETREAT_TEASER_COUNT_AR} رحلات تُصاغ في هدوء—كل واحدة بعالمها، في انتظار أن تُكشف.">${RETREAT_TEASER_COUNT_EN} retreats are taking shape in quiet—each with its own world, waiting to be revealed.</p>
 
       <div class="ny-door-grid ny-door-grid--feature retreats-hub-cards">
+        <a
+          href="/retreats/inner-map"
+          class="ny-door ny-door--teaser ny-door--live ny-door--inner-map reveal"
+          aria-labelledby="inner-map-card-title"
+        >
+          <span class="ny-door__status retreats-hub-badge-2027" data-en="23 Jan 2027 · Registration open" data-ar="23 يناير 2027 · التسجيل مفتوح">23 Jan 2027 · Registration open</span>
+          <div class="ny-door__media" aria-hidden="true">
+            <img
+              src="/inner-map/assets/hero.960.webp"
+              srcset="/inner-map/assets/hero.640.webp 640w, /inner-map/assets/hero.960.webp 960w, /inner-map/assets/hero.1440.webp 1440w"
+              sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 94vw"
+              alt=""
+              width="2148"
+              height="2560"
+              decoding="async"
+              loading="lazy"
+              style="object-position: center 62%;"
+            >
+          </div>
+          <div class="ny-door__scrim" aria-hidden="true"></div>
+          <div class="ny-door__copy">
+            <span class="eyebrow" data-en="Dubai · 23 Jan 2027" data-ar="دبي · 23 يناير 2027">Dubai · 23 Jan 2027</span>
+            <h2 id="inner-map-card-title" class="ny-door__title" data-en="Inner Map" data-ar="بوصلة الداخل">Inner Map</h2>
+            <p class="ny-door__text" data-en="An exclusive women’s masterclass — neuroscience, body awareness, breathwork and meditation with Dr. Batoul Al-Khateeb and Nawal Omar." data-ar="يوم استثنائي يجمع بين علم الأعصاب، الوعي الجسدي، التنفس والتأمل، لتكتشفي نفسكِ من منظور جديد.">An exclusive women’s masterclass — neuroscience, body awareness, breathwork and meditation with Dr. Batoul Al-Khateeb and Nawal Omar.</p>
+            <span class="ny-door__cta" data-en="View the experience" data-ar="عرض الصفحة">View the experience</span>
+          </div>
+        </a>
 ${dubaiHubCard}
         <a
           href="/retreats/morocco"
