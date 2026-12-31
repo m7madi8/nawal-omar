@@ -710,3 +710,177 @@ main .cta{font-size:var(--type-cta);line-height:1.45}
  .booking-price .english-display{font-size:clamp(1.95rem,8vw,2.8rem)}
  .closing-copy .english-display{font-size:clamp(2.5rem,9.2vw,3.85rem)}
 }
+
+/* Desktop scene edition: each section occupies the available screen below Nawal's header.
+   Content may grow when necessary (very short windows, large accessibility text or zoom);
+   nothing is clipped or placed in a separate vertical scrolling pane. Mobile stays unchanged. */
+@media(min-width:1024px){
+ :root{
+  --scene-height:calc(100svh - var(--header-h));
+  --scene-pad-y:clamp(20px,3.8svh,48px);
+  --scene-gap:clamp(18px,3.2svh,38px);
+  --scene-title:clamp(1.95rem,min(var(--type-heading),5.8svh),4.25rem);
+  --scene-body:clamp(1rem,min(var(--type-body),2.65svh),1.1875rem);
+  --scene-lead:clamp(1.125rem,min(var(--type-lead),3.15svh),1.72rem);
+ }
+ main>section:not([hidden]){min-height:var(--scene-height)}
+ main>.section-pad{padding-block:var(--scene-pad-y)}
+ main .cta{min-height:clamp(48px,7.1svh,61px);padding-block:11px}
+ /* Opening invitation */
+ .hero-copy{
+  min-height:var(--scene-height);
+  padding-block:clamp(20px,4svh,48px);
+ }
+ .hero h1{font-size:clamp(2.5rem,min(var(--type-hero),9svh),5rem);line-height:1.18;margin-bottom:clamp(10px,2.1svh,23px)}
+ .hero .eyebrow{margin-bottom:clamp(12px,2.2svh,26px)}
+ .hero .eyebrow:before{margin-bottom:10px}
+ .hero-lead{font-size:var(--scene-lead);line-height:1.48;margin-bottom:8px}
+ .hero-description{font-size:var(--scene-body);line-height:1.66}
+ .hero-meta{margin-block:clamp(12px,2.35svh,23px) clamp(13px,2.4svh,24px);padding-top:clamp(10px,1.9svh,18px)}
+ .hero .hosts{margin-bottom:7px}
+ .hero .cta{min-height:clamp(48px,7.1svh,62px)}
+
+ /* Reflection: the complete set of questions and its conclusion is one readable frame. */
+ .reflection{align-content:center;gap:var(--scene-gap)}
+ .reflection-body{align-items:center;gap:clamp(36px,5.4vw,102px)}
+ .reflection-title{position:relative;top:auto;padding:0}
+ .reflection-title h2{font-size:var(--scene-title);line-height:1.32}
+ .reflection-list p{padding-block:clamp(9px,1.65svh,20px);font-size:var(--scene-lead);line-height:1.55}
+ .reflection-list p:before{top:15px;bottom:15px}
+ .reflection-end{margin:0 auto;max-width:38em;font-size:clamp(1.35rem,min(var(--type-quote),3.5svh),2.5rem);line-height:1.52}
+ .reflection-end:before{margin-bottom:clamp(10px,2svh,22px)}
+
+ /* Text and photograph share a single editorial spread. */
+ .experience{
+  grid-template-columns:minmax(0,1.07fr) minmax(0,.93fr);
+  align-content:center;
+ }
+ .experience-image{
+  aspect-ratio:auto;width:100%;
+  height:clamp(235px,calc(var(--scene-height) - var(--scene-pad-y) - var(--scene-pad-y)),750px);
+  max-height:none;
+ }
+ .experience-copy{
+  margin-inline-start:clamp(-50px,-3vw,-22px);
+  padding:clamp(16px,3.1svh,38px) clamp(30px,4vw,78px) clamp(16px,3svh,36px) 0;
+ }
+ .experience-copy:before{margin-bottom:clamp(12px,2.2svh,26px)}
+ .experience-copy h2{font-size:var(--scene-title);line-height:1.3;margin-bottom:clamp(12px,2.1svh,24px)}
+ .experience-copy p{font-size:var(--scene-body);line-height:1.65;margin-bottom:10px}
+ .experience-copy .experience-note{
+  font-size:var(--scene-lead);line-height:1.55;
+  padding-top:clamp(10px,1.9svh,20px);margin-top:clamp(12px,2.1svh,22px)
+ }
+
+ /* Five equal editorial panels, all visible together instead of two long rows. */
+ .benefits{align-content:center;gap:var(--scene-gap)}
+ .benefits-heading{max-width:100%}
+ .benefits-heading .eyebrow{margin-bottom:clamp(8px,1.5svh,15px)}
+ .benefits-heading h2{font-size:var(--scene-title);line-height:1.3}
+ .benefits-grid{grid-template-columns:repeat(5,minmax(0,1fr));align-items:stretch}
+ .benefit,.benefit:nth-last-child(-n+2){
+  grid-column:auto;min-height:0;gap:clamp(9px,1.5svh,16px);
+  padding:clamp(12px,1.65vw,31px);
+ }
+ .benefit-icon{width:clamp(32px,4.6svh,44px);height:clamp(32px,4.6svh,44px);margin-bottom:2px}
+ .benefit h3{
+  font-size:clamp(1.25rem,min(var(--type-latin-subheading),3.3svh),2.1rem);
+  line-height:1.09;text-wrap:balance;
+ }
+ .benefit p{font-size:var(--scene-body);line-height:1.6;margin:0}
+ .benefits>.cta{margin-top:0}
+
+ /* Portraits alongside the biographies, preserving both photos and every word. */
+ .hosts-section{
+  display:grid;grid-template-columns:minmax(0,1fr);
+  align-content:center;gap:var(--scene-gap);
+ }
+ .hosts-section>h2{font-size:var(--scene-title);line-height:1.3;max-width:none;margin:0}
+ .hosts-grid{width:100%;max-width:1540px;gap:clamp(30px,3.5vw,70px);align-items:stretch}
+ .host-card,.host-card:nth-child(2){
+  margin:0;display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);
+  gap:clamp(15px,1.8vw,30px);align-items:stretch;
+ }
+ .portrait{aspect-ratio:auto;min-height:clamp(205px,31svh,390px);height:auto}
+ .portrait img{object-position:50% 30%}
+ .nawal-portrait img{object-position:60% 18%}
+ .host-copy{
+  margin:0;padding:clamp(9px,1.5svh,16px) 0 0;
+  display:flex;flex-direction:column;justify-content:center;
+  background:transparent;
+ }
+ .host-copy h3{font-size:clamp(1.45rem,min(var(--type-subheading),4.2svh),2.8rem);line-height:1.28}
+ .host-role{
+  font-size:clamp(1.2rem,min(var(--type-latin-subheading),3.15svh),2rem);
+  line-height:1.15;margin:6px 0 clamp(8px,1.65svh,17px);text-wrap:balance;
+ }
+ .host-copy p:not(.host-role){font-size:var(--scene-body);line-height:1.55;margin-bottom:8px}
+ .host-copy p:last-child{margin-bottom:0}
+ .hosts-quote{
+  max-width:42em;margin:0 auto;padding-top:clamp(10px,2svh,22px);
+  font-size:clamp(1.3rem,min(var(--type-quote),3.4svh),2.3rem);line-height:1.5;
+ }
+
+ /* Horizontal image gallery uses the remaining vertical space; controls stay visible. */
+ .venue{
+  display:grid;grid-template-rows:auto minmax(150px,1fr);
+  gap:var(--scene-gap);height:var(--scene-height);
+ }
+ .venue-intro{margin:0;gap:clamp(24px,4vw,78px);align-items:end}
+ .venue-intro .english-display{
+  font-size:clamp(2.45rem,min(var(--type-latin-display),7.4svh),5.6rem);
+  line-height:1.02;margin-bottom:clamp(8px,1.5svh,15px);
+ }
+ .venue-intro h2{font-size:clamp(1.65rem,min(var(--type-compact-heading),4.35svh),3.05rem);line-height:1.32}
+ .venue-description{font-size:var(--scene-body);line-height:1.65;padding-top:12px}
+ .gallery{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:clamp(13px,2.3svh,25px);min-height:0}
+ .gallery-track{height:100%;min-height:0;align-items:stretch}
+ .gallery-slide{height:auto;min-height:0}
+ .gallery-controls{margin:0 auto;align-self:end}
+ .gallery-button{width:clamp(40px,6svh,54px);height:clamp(40px,6svh,54px)}
+
+ /* The full schedule reads as one compact programme, with no internal scroll. */
+ .schedule{grid-template-columns:minmax(0,.64fr) minmax(0,1.36fr);align-content:center;align-items:center;gap:clamp(34px,5.5vw,105px)}
+ .schedule-head{position:relative;top:auto}
+ .schedule-head h2{font-size:var(--scene-title);line-height:1.32}
+ .timeline-heading,.timeline-row{grid-template-columns:minmax(106px,.43fr) minmax(0,1.57fr);gap:clamp(12px,1.7vw,26px);padding-inline-start:20px}
+ .timeline-heading{padding-bottom:8px}
+ .timeline-row{padding-block:clamp(5px,1.3svh,15px)}
+ .timeline-row p{font-size:clamp(1rem,min(1.35rem,2.9svh),var(--type-lead));line-height:1.45}
+ .timeline-row.break p{font-size:var(--scene-body);line-height:1.4}
+
+ /* Booking is centered inside one complete invitation frame. */
+ .booking{display:grid;align-items:center}
+ .booking-content{width:100%;max-width:1450px}
+ .booking-price,.booking-inclusions{padding:clamp(25px,4svh,55px) clamp(26px,4vw,72px)}
+ .booking-price .english-display{
+  font-size:clamp(1.9rem,min(var(--type-latin-subheading),4.5svh),2.9rem);
+  line-height:1.08;margin-bottom:clamp(10px,2svh,22px);
+ }
+ .booking-price h2{font-size:clamp(1.8rem,min(var(--type-compact-heading),4.8svh),3.05rem);line-height:1.32}
+ .price{font-size:clamp(4.15rem,min(var(--type-price),15svh),8rem);margin:clamp(12px,3svh,27px) 0 clamp(14px,3svh,29px)}
+ .booking-action{min-height:0}
+ .booking-inclusions h3{font-size:clamp(1.6rem,min(var(--type-subheading),4.2svh),2.8rem);line-height:1.3;margin-bottom:10px}
+ .booking-inclusions li{font-size:var(--scene-body);line-height:1.55;padding-block:clamp(7px,1.1svh,13px)}
+ .booking-inclusions li:before{top:50%;transform:translateY(-50%) rotate(-45deg)}
+ .closing{min-height:0!important}
+}
+@media(min-width:1024px) and (max-height:720px){
+ :root{--scene-pad-y:clamp(16px,3.1svh,24px);--scene-gap:clamp(14px,2.4svh,21px)}
+ .host-card,.host-card:nth-child(2){grid-template-columns:minmax(0,.6fr) minmax(0,1.4fr)}
+ .portrait{min-height:200px}
+ .host-copy{padding-top:8px}
+ .host-copy p:not(.host-role){line-height:1.48;margin-bottom:5px}
+ .host-role{margin-block:4px 7px}
+ .reflection-list p{padding-block:9px}
+ .benefit{padding-block:16px}
+ .booking-price,.booking-inclusions{padding-block:22px}
+ .venue-intro .english-display{font-size:clamp(2.2rem,6.8svh,4rem)}
+}
+@media(min-width:1024px) and (max-height:540px){
+ /* Exceptional short viewports/zoom: allow document scrolling rather than clipping content. */
+ .venue{height:auto;grid-template-rows:auto auto}
+ .gallery-track{height:220px}
+ .closing{height:auto;max-height:none;min-height:var(--scene-height)!important}
+ .closing-copy{min-height:var(--scene-height)}
+}
