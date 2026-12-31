@@ -618,3 +618,95 @@ html.lenis.lenis-smooth{scroll-behavior:auto!important}
 .lenis.lenis-stopped{overflow:clip}
 .lenis.lenis-smooth iframe{pointer-events:none}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
+
+/* Responsive type system — one scale for the invitation, from a compact phone to a wide desktop.
+   The original typefaces, palette, image motion and Nawal navigation are intentionally preserved. */
+:root{
+ --type-hero:clamp(2.75rem,calc(1.12rem + 3.25vw),5rem);
+ --type-heading:clamp(2.125rem,calc(1.18rem + 2.36vw),4.25rem);
+ --type-subheading:clamp(1.68rem,calc(1.1rem + 1.4vw),3.1rem);
+ --type-compact-heading:clamp(1.75rem,calc(1.15rem + 1.42vw),3.05rem);
+ --type-quote:clamp(1.5rem,calc(1.12rem + 1.15vw),2.5rem);
+ --type-lead:clamp(1.2rem,calc(1.05rem + .53vw),1.72rem);
+ --type-body:clamp(1rem,calc(.92rem + .23vw),1.1875rem);
+ --type-latin-display:clamp(2.6rem,calc(1rem + 4.2vw),6rem);
+ --type-latin-subheading:clamp(1.6rem,calc(1.05rem + 1vw),2.65rem);
+ --type-price:clamp(4.25rem,calc(1.75rem + 5.5vw),8rem);
+ --type-cta:clamp(1rem,calc(.94rem + .14vw),1.1rem);
+}
+main h1,main h2,main h3{letter-spacing:normal}
+main h2,
+.reflection-title h2,.experience-copy h2,.benefits-heading h2,
+.hosts-section>h2,.schedule-head h2{
+ font-size:var(--type-heading);line-height:1.36;text-wrap:balance;
+}
+main p{font-size:var(--type-body);line-height:1.8}
+.hero h1{font-size:var(--type-hero);line-height:1.22;letter-spacing:normal}
+.hero-lead{font-size:var(--type-lead);line-height:1.56}
+.hero-description{font-size:var(--type-body);line-height:1.75}
+.event-name{font-size:clamp(1.15rem,calc(1rem + .44vw),1.5rem);line-height:1.45}
+.event-name span{font-size:1.12em}
+.hosts{font-size:clamp(1rem,calc(.95rem + .22vw),1.2rem);line-height:1.5}
+.hero .event{font-size:clamp(.8rem,calc(.75rem + .14vw),.9rem)}
+.reflection-list p{font-size:var(--type-lead);line-height:1.7}
+.reflection-end,.hosts-quote{
+ font-size:var(--type-quote);line-height:1.6;max-width:34em;text-wrap:balance;
+}
+.experience-copy .experience-note{font-size:var(--type-lead);line-height:1.65}
+.benefit h3{font-size:var(--type-latin-subheading);line-height:1.12;letter-spacing:-.015em}
+.benefit p,.host-copy p:not(.host-role),.venue-description,.booking-inclusions li{
+ font-size:var(--type-body);line-height:1.8;
+}
+.host-copy h3{font-size:var(--type-subheading);line-height:1.32}
+.host-role{font-size:var(--type-latin-subheading);line-height:1.2}
+.english-display,.venue-intro .english-display{
+ font-size:var(--type-latin-display);line-height:1.02;
+}
+.venue-intro h2,.booking-price h2{
+ font-size:var(--type-compact-heading);line-height:1.4;text-wrap:balance;
+}
+.schedule-head .eyebrow{font-size:1rem}
+.timeline-heading{font-size:.94rem}
+.timeline-row time{font-size:clamp(.83rem,calc(.77rem + .16vw),1rem)}
+.timeline-row p{font-size:clamp(1.05rem,calc(.96rem + .35vw),1.4rem);line-height:1.65}
+.timeline-row.break p{font-size:var(--type-body)}
+.booking-price .english-display{
+ font-size:clamp(1.9rem,calc(1.1rem + 1.5vw),3.15rem);line-height:1.1;
+}
+.price{font-size:var(--type-price);line-height:1}
+.price span{font-size:clamp(.82rem,calc(.75rem + .2vw),1.05rem)}
+.booking-inclusions h3{font-size:var(--type-subheading);line-height:1.4}
+main .cta{font-size:var(--type-cta);line-height:1.45}
+.closing-copy h2{font-size:var(--type-heading);line-height:1.35}
+.closing-question{font-size:var(--type-lead);line-height:1.7}
+.closing-copy .english-display{font-size:var(--type-latin-display);line-height:1.02}
+@media(min-width:761px){
+ /* Height-aware scale keeps the final desktop frame inside one viewport. */
+ .closing-copy h2{font-size:clamp(1.85rem,min(var(--type-heading),6.6svh),4.25rem);max-width:19ch}
+ .closing-question{font-size:clamp(1rem,min(var(--type-lead),2.8svh),1.72rem)}
+ .closing-copy .english-display{font-size:clamp(2.25rem,min(var(--type-latin-display),8.8svh),6rem)}
+}
+@media(max-width:760px){
+ :root{
+  --type-hero:clamp(2.2rem,9.8vw,3.2rem);
+  --type-heading:clamp(1.95rem,7.6vw,2.75rem);
+  --type-subheading:clamp(1.65rem,6.55vw,2.2rem);
+  --type-compact-heading:clamp(1.65rem,6.6vw,2.4rem);
+  --type-quote:clamp(1.38rem,5.3vw,1.9rem);
+  --type-lead:clamp(1.125rem,4.6vw,1.4rem);
+  --type-body:clamp(1rem,4.1vw,1.125rem);
+  --type-latin-display:clamp(2.75rem,10.8vw,4.25rem);
+  --type-latin-subheading:clamp(1.6rem,6vw,2.1rem);
+  --type-price:clamp(4.15rem,17.5vw,6.5rem);
+ }
+ .hero .eyebrow{font-size:clamp(.675rem,2.9vw,.8rem)}
+ .event-name{font-size:clamp(1.1rem,4.5vw,1.3rem)}
+ .hero .event{font-size:clamp(.77rem,3.1vw,.86rem)}
+ .reflection-title h2,.experience-copy h2,.benefits-heading h2,
+ .hosts-section>h2,.schedule-head h2,.venue-intro h2,.booking-price h2{
+  text-wrap:wrap;
+ }
+ .timeline-row time{font-size:clamp(.75rem,3.15vw,.85rem)}
+ .booking-price .english-display{font-size:clamp(1.95rem,8vw,2.8rem)}
+ .closing-copy .english-display{font-size:clamp(2.5rem,9.2vw,3.85rem)}
+}
