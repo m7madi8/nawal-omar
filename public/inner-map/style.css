@@ -46,7 +46,9 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 .hero-photo-edge{position:absolute;inset:25px 24px;z-index:1;border-inline-start:1px solid #f7ebd47d;border-top:1px solid #f7ebd47d;pointer-events:none}
 .scroll-indicator{position:absolute;bottom:22px;left:calc(51% + 22px);width:36px;height:36px;display:grid;place-items:center;z-index:4}.scroll-indicator span{display:block;position:relative;width:1px;height:24px;background:#8e7058}.scroll-indicator span:after{content:"";position:absolute;bottom:0;left:-3px;width:7px;height:7px;border-right:1px solid #8e7058;border-bottom:1px solid #8e7058;transform:rotate(45deg)}
 /* Reflection — emphasis follows the reading rhythm, no carousel or extra copy. */
-.reflection{background:var(--blush);display:grid;grid-template-columns:.91fr 1.09fr;gap:clamp(50px,7vw,120px);position:relative;align-items:start}
+.reflection{background:var(--blush);display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(50px,7vw,120px);position:relative;align-items:start}
+/* Restrict sticky scrolling to the questions, never the concluding sentence. */
+.reflection-body{display:grid;grid-template-columns:minmax(0,.91fr) minmax(0,1.09fr);gap:inherit;align-items:start}
 .reflection-title{position:sticky;top:135px;padding-top:16px}
 .reflection-title h2{font-size:clamp(3.4rem,5.5vw,6.6rem);line-height:1.35;max-width:540px;color:#4a332b}
 .reflection-list{border-top:1px solid #cdb2aa}
@@ -245,7 +247,7 @@ html[data-nav-lang=en] .lang-toggle{font-family:var(--body)}
  .hero .event span+span{border:0;padding-left:0}
  .hero .cta{width:100%;min-width:0}
  .scroll-indicator{display:none}
- .reflection,.benefits,.schedule{display:block}
+ .reflection,.reflection-body,.benefits,.schedule{display:block}
  .reflection-title,.benefits-heading,.schedule-head{position:relative;top:auto;padding:0}
  .reflection-title h2{font-size:clamp(3.05rem,10vw,4.7rem);margin-bottom:36px}
  .reflection-list p{font-size:clamp(1.34rem,4.6vw,1.7rem);padding:19px 22px 18px 5px;line-height:1.62}
@@ -516,7 +518,8 @@ html[data-nav-lang=en] .lang-toggle{font-family:var(--body)}
 /* Desktop editorial edition — more intentional use of the wide canvas.
    All changes are scoped to wide screens; the approved mobile composition stays intact. */
 @media(min-width:1024px){
- .reflection{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(65px,8.5vw,150px)}
+ .reflection{gap:clamp(65px,8.5vw,150px)}
+ .reflection-body{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
  .reflection-title h2{max-width:630px;font-size:clamp(3.7rem,5.7vw,7rem)}
  .reflection-end{max-width:1100px;margin-top:clamp(8px,2.5vw,45px)}
 
