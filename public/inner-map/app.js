@@ -8,7 +8,7 @@
   const saveData=Boolean(connection?.saveData);
   const allowMotion=()=>!reduced.matches;
   const message='مرحبًا، أنا مهتمّة بالمشاركة في تجربة بوصلة الداخل في دبي بتاريخ 23 يناير، وأرغب بإتمام حجزي 🤍';
-  const bookingURL='https://wa.me/971561588303?text='+encodeURIComponent(message);
+  const bookingURL='https://wa.me/971561131029?text='+encodeURIComponent(message);
   $$('[data-book]').forEach(a=>{a.href=bookingURL;a.target='_blank';a.rel='noopener noreferrer';});
 
   // Lenis smooths vertical wheel input only, preserving native touch, gallery and reduced motion.
