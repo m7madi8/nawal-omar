@@ -7,9 +7,9 @@
   const connection=navigator.connection;
   const saveData=Boolean(connection?.saveData);
   const allowMotion=()=>!reduced.matches;
-  const message='مرحبًا، أنا مهتمّة بالمشاركة في تجربة بوصلة الداخل في دبي بتاريخ 23 يناير، وأرغب بإتمام حجزي 🤍';
-  const bookingURL='https://wa.me/971561131029?text='+encodeURIComponent(message);
-  $$('[data-book]').forEach(a=>{a.href=bookingURL;a.target='_blank';a.rel='noopener noreferrer';});
+  const bookingDialog=$('#bookingDialog');
+  const bookingForm=$('#bookingForm');
+  const bookingPhone='971561131029';
 
   // Lenis smooths vertical wheel input only, preserving native touch, gallery and reduced motion.
   let lenis = null;
@@ -26,9 +26,10 @@
       syncTouch: false,
       lerp: 0.105,
       anchors: { offset: -(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-h')) || 84) - 12 },
-      prevent: node => node instanceof Element && Boolean(node.closest('.mobile-nav__panel')),
+      prevent: node => node instanceof Element && Boolean(node.closest('.mobile-nav__panel,.booking-dialog')),
       allowNestedScroll: false
     });
+    if(bookingDialog?.open)lenis.stop();
   }
   configureLenis();
   reduced.addEventListener('change', configureLenis);
@@ -122,6 +123,86 @@
     }
   });
   matchMedia('(min-width:981px)').addEventListener('change',e=>{if(e.matches&&menuOpen)setNav(false,false);});
+
+
+  // Every booking entry point opens this one accessible dialog.
+  // Form values stay in the page only; the visitor chooses to send them in WhatsApp.
+  if(bookingDialog&&bookingForm){
+    const triggers=$$('[data-book]');
+    const title=$('#bookingDialogTitle');
+    let opener=null,backdropDown=false;
+    const digits=value=>value.replace(/[٠-٩۰-۹]/g,char=>String(char.charCodeAt(0)-(char.charCodeAt(0)>=0x6f0?0x6f0:0x660)));
+    const clean=value=>value.replace(/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/g,' ').replace(/\s+/g,' ').trim();
+    const phoneText=value=>digits(clean(value));
+    const phoneDigits=value=>phoneText(value).replace(/[\s().-]/g,'');
+    const fields=[
+      {input:$('#bookingName'),value:clean,validate:value=>value.length>=2?'':'يرجى إدخال اسمكِ.'},
+      {input:$('#bookingAge'),value:value=>digits(clean(value)),validate:value=>/^\d{1,3}$/.test(value)&&Number(value)>=1&&Number(value)<=120?'':'يرجى إدخال عمر صحيح.'},
+      {input:$('#bookingCountry'),value:clean,validate:value=>value.length>=2?'':'يرجى إدخال البلد.'},
+      {input:$('#bookingPhone'),value:phoneDigits,validate:(value,raw)=>/^\+?[0-9\s().-]+$/.test(phoneText(raw))&&/^\+?\d{7,15}$/.test(value)?'':'يرجى إدخال رقم تواصل صحيح.'}
+    ];
+    function validateField(field){
+      const value=field.value(field.input.value);
+      const error=field.validate(value,field.input.value);
+      const message=document.getElementById(field.input.getAttribute('aria-describedby'));
+      field.input.setAttribute('aria-invalid',error?'true':'false');
+      message.textContent=error;message.hidden=!error;
+      return {value,error};
+    }
+    fields.forEach(field=>field.input.addEventListener('input',()=>{
+      if(field.input.getAttribute('aria-invalid')==='true')validateField(field);
+    }));
+    function openBooking(trigger){
+      if(bookingDialog.open)return;
+      opener=trigger;
+      if(menuOpen)setNav(false,false);
+      bookingDialog.showModal();
+      document.documentElement.classList.add('booking-modal-open');
+      document.body.classList.add('booking-modal-open');
+      lenis?.stop();
+      bookingDialog.scrollTop=0;
+      title.focus({preventScroll:true});
+    }
+    triggers.forEach(button=>button.addEventListener('click',event=>{
+      event.preventDefault();
+      openBooking(button);
+    }));
+    $('[data-book-close]',bookingDialog).addEventListener('click',()=>bookingDialog.close());
+    const outside=event=>{
+      const r=bookingDialog.getBoundingClientRect();
+      return event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom;
+    };
+    bookingDialog.addEventListener('pointerdown',event=>{backdropDown=event.target===bookingDialog&&outside(event);});
+    bookingDialog.addEventListener('click',event=>{
+      if(backdropDown&&event.target===bookingDialog&&outside(event))bookingDialog.close();
+      backdropDown=false;
+    });
+    bookingDialog.addEventListener('close',()=>{
+      document.documentElement.classList.remove('booking-modal-open');
+      document.body.classList.remove('booking-modal-open');
+      if(!menuOpen){lenis?.start();lenis?.resize();}
+      if(opener?.isConnected)opener.focus({preventScroll:true});
+      opener=null;
+    });
+    bookingForm.addEventListener('submit',event=>{
+      event.preventDefault();
+      const results=fields.map(validateField);
+      const firstInvalid=results.findIndex(result=>result.error);
+      if(firstInvalid!==-1){fields[firstInvalid].input.focus();return;}
+      const [name,age,country,phone]=results.map(result=>result.value);
+      const message=[
+        '*طلب حجز | بوصلة الداخل*',
+        'دبي — 23 يناير 2027',
+        '',
+        '*الاسم:* '+name,
+        '*العمر:* '+Number(age),
+        '*البلد:* '+country,
+        '*رقم التواصل:* '+phone
+      ].join('\n');
+      // A direct, user-initiated navigation works on WhatsApp mobile and web.
+      window.location.assign('https://wa.me/'+bookingPhone+'?text='+encodeURIComponent(message));
+    });
+  }
 
   // Start nearby photographs earlier; keep native responsive srcsets and decoding.
   function warmImage(img,priority='low'){

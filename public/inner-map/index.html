@@ -12,13 +12,13 @@
   <link rel="preload" as="font" type="font/woff2" href="/inner-map/assets/fonts/cormorant-regular.woff2" crossorigin>
   <link rel="stylesheet" href="/inner-map/fonts.css">
   <link rel="preload" as="image" href="/inner-map/assets/hero.960.webp" imagesrcset="/inner-map/assets/hero.640.webp 640w, /inner-map/assets/hero.960.webp 960w, /inner-map/assets/hero.1440.webp 1440w, /inner-map/assets/hero.webp 2148w" imagesizes="(max-width: 760px) 100vw, 68vw">
-  <link rel="stylesheet" href="/inner-map/style.css">
+  <link rel="stylesheet" href="/inner-map/style.css?v=booking-20270101">
   <link rel="canonical" href="https://www.nawalyoga.com/retreats/inner-map">
   <meta property="og:title" content="بوصلة الداخل | INNER MAP">
   <meta property="og:description" content="23 January 2027 | Dubai, UAE">
   <meta property="og:image" content="https://www.nawalyoga.com/inner-map/assets/hero.1440.webp">
   <script defer src="/inner-map/assets/lenis.min.js"></script>
-  <script defer src="/inner-map/app.js"></script>
+  <script defer src="/inner-map/app.js?v=booking-20270101"></script>
 </head>
 <body>
   <header class="site-header" id="siteHeader">
@@ -72,7 +72,7 @@
             <p class="hosts">مع د. بتول الخطيب ونوال عمر</p>
             <div class="event" dir="ltr" lang="en"><span>📍 Dubai, UAE</span><span>23 January 2027 | 10 AM – 6 PM</span></div>
           </div>
-          <a class="cta hero-reveal" href="#booking">أريد أن أعيش هذه التجربة <span aria-hidden="true" class="cta-spark"></span></a>
+          <button class="cta hero-reveal" type="button" data-book aria-haspopup="dialog" aria-controls="bookingDialog">أريد أن أعيش هذه التجربة <span aria-hidden="true" class="cta-spark"></span></button>
         </div>
       </div>
       <div class="hero-media">
@@ -123,7 +123,7 @@
         <article class="benefit reveal"><div class="benefit-icon" aria-hidden="true"><span class="source-icon">🪞</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v13H6zM9 19h6m-3-3v6M9 10l5-5m-4 8 5-5"/></svg></div><h3 lang="en" dir="ltr">Pattern Recognition</h3><p>اكتشاف الأنماط المتكررة التي تؤثر على اختياراتكِ وعلاقاتكِ.</p></article>
         <article class="benefit reveal"><div class="benefit-icon" aria-hidden="true"><span class="source-icon">✨</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v7m0 6v7M2 12h7m6 0h7M5 5l4 4m6 6 4 4M19 5l-4 4m-6 6-4 4"/></svg></div><h3 lang="en" dir="ltr">Personal Clarity</h3><p>رؤية أوضح لاحتياجاتكِ وخطوات عملية يمكنكِ تطبيقها بعد انتهاء اليوم.</p></article>
       </div>
-      <a class="cta cta-light reveal" href="#booking">أريد أن أكتشف خارطتي الداخلية <span class="cta-spark" aria-hidden="true"></span></a>
+      <button class="cta cta-light reveal" type="button" data-book aria-haspopup="dialog" aria-controls="bookingDialog">أريد أن أكتشف خارطتي الداخلية <span class="cta-spark" aria-hidden="true"></span></button>
     </section>
 
     <section class="hosts-section section-pad" id="hosts">
@@ -198,7 +198,7 @@
           <p class="english-display reveal" dir="ltr" lang="en">Your Investment in Yourself</p>
           <h2 class="reveal">يوم واحد مخصّص لكِ بالكامل.</h2>
           <p class="price reveal" dir="ltr" lang="en">$499 <span>USD</span></p>
-          <div class="booking-action"><a class="cta booking-link" data-book href="https://wa.me/971561131029?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C%20%D8%A3%D9%86%D8%A7%20%D9%85%D9%87%D8%AA%D9%85%D9%91%D8%A9%20%D8%A8%D8%A7%D9%84%D9%85%D8%B4%D8%A7%D8%B1%D9%83%D8%A9%20%D9%81%D9%8A%20%D8%AA%D8%AC%D8%B1%D8%A8%D8%A9%20%D8%A8%D9%88%D8%B5%D9%84%D8%A9%20%D8%A7%D9%84%D8%AF%D8%A7%D8%AE%D9%84%20%D9%81%D9%8A%20%D8%AF%D8%A8%D9%8A%20%D8%A8%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE%2023%20%D9%8A%D9%86%D8%A7%D9%8A%D8%B1%D8%8C%20%D9%88%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%A5%D8%AA%D9%85%D8%A7%D9%85%20%D8%AD%D8%AC%D8%B2%D9%8A%20%F0%9F%A4%8D">احجزي مقعدكِ الآن <span class="cta-spark" aria-hidden="true"></span></a></div>
+          <div class="booking-action"><button class="cta booking-link" type="button" data-book aria-haspopup="dialog" aria-controls="bookingDialog">احجزي مقعدكِ الآن <span class="cta-spark" aria-hidden="true"></span></button></div>
         </div>
         <div class="booking-inclusions">
           <h3 class="reveal">تشمل مشاركتكِ:</h3>
@@ -221,9 +221,46 @@
         <h2 class="reveal">أنتِ تقضين الكثير من الوقت في بناء حياتكِ…</h2>
         <p class="closing-question reveal">متى كانت آخر مرة توقفتِ فيها لتتعرّفي على المرأة التي تعيشها؟</p>
         <p class="english-display reveal" dir="ltr" lang="en">Come back to yourself.</p>
-        <a class="cta cta-light reveal" data-book href="https://wa.me/971561131029?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C%20%D8%A3%D9%86%D8%A7%20%D9%85%D9%87%D8%AA%D9%85%D9%91%D8%A9%20%D8%A8%D8%A7%D9%84%D9%85%D8%B4%D8%A7%D8%B1%D9%83%D8%A9%20%D9%81%D9%8A%20%D8%AA%D8%AC%D8%B1%D8%A8%D8%A9%20%D8%A8%D9%88%D8%B5%D9%84%D8%A9%20%D8%A7%D9%84%D8%AF%D8%A7%D8%AE%D9%84%20%D9%81%D9%8A%20%D8%AF%D8%A8%D9%8A%20%D8%A8%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE%2023%20%D9%8A%D9%86%D8%A7%D9%8A%D8%B1%D8%8C%20%D9%88%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%A5%D8%AA%D9%85%D8%A7%D9%85%20%D8%AD%D8%AC%D8%B2%D9%8A%20%F0%9F%A4%8D">أختار أن أمنح نفسي هذا اليوم <span class="cta-spark" aria-hidden="true"></span></a>
+        <button class="cta cta-light reveal" type="button" data-book aria-haspopup="dialog" aria-controls="bookingDialog">أختار أن أمنح نفسي هذا اليوم <span class="cta-spark" aria-hidden="true"></span></button>
       </div>
     </section>
   </main>
+
+  <dialog class="booking-dialog" id="bookingDialog" aria-labelledby="bookingDialogTitle" aria-describedby="bookingDialogNote" data-lenis-prevent>
+    <div class="booking-dialog__surface">
+      <div class="booking-dialog__intro">
+        <button class="booking-dialog__close" type="button" data-book-close aria-label="إغلاق نافذة الحجز"><span aria-hidden="true"></span></button>
+        <p class="booking-dialog__brand" lang="en" dir="ltr">INNER MAP <span aria-hidden="true"></span> DUBAI</p>
+        <h2 id="bookingDialogTitle" tabindex="-1" autofocus>احجزي مقعدكِ</h2>
+        <p class="booking-dialog__date">23 يناير 2027 <span aria-hidden="true">·</span> دبي</p>
+      </div>
+      <form id="bookingForm" class="booking-dialog__form" novalidate>
+        <div class="booking-dialog__fields">
+          <div class="booking-field booking-field--name">
+            <label for="bookingName">الاسم <span aria-hidden="true">*</span></label>
+            <input id="bookingName" name="name" type="text" autocomplete="name" maxlength="100" placeholder="الاسم الكامل" required aria-describedby="bookingNameError">
+            <span class="booking-field__error" id="bookingNameError" aria-live="polite" hidden></span>
+          </div>
+          <div class="booking-field booking-field--age">
+            <label for="bookingAge">العمر <span aria-hidden="true">*</span></label>
+            <input id="bookingAge" name="age" type="text" inputmode="numeric" maxlength="3" placeholder="العمر" required aria-describedby="bookingAgeError">
+            <span class="booking-field__error" id="bookingAgeError" aria-live="polite" hidden></span>
+          </div>
+          <div class="booking-field booking-field--country">
+            <label for="bookingCountry">البلد <span aria-hidden="true">*</span></label>
+            <input id="bookingCountry" name="country" type="text" autocomplete="country-name" maxlength="100" placeholder="بلد الإقامة" required aria-describedby="bookingCountryError">
+            <span class="booking-field__error" id="bookingCountryError" aria-live="polite" hidden></span>
+          </div>
+          <div class="booking-field booking-field--phone">
+            <label for="bookingPhone">رقم التواصل <span aria-hidden="true">*</span></label>
+            <input id="bookingPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="32" dir="ltr" placeholder="+971 50 000 0000" required aria-describedby="bookingPhoneError">
+            <span class="booking-field__error" id="bookingPhoneError" aria-live="polite" hidden></span>
+          </div>
+        </div>
+        <button class="cta booking-dialog__submit" type="submit">إرسال طلب الحجز <span class="booking-dialog__arrow" aria-hidden="true"></span></button>
+        <p class="booking-dialog__note" id="bookingDialogNote">سيُفتح واتساب برسالتكِ الجاهزة للإرسال.</p>
+      </form>
+    </div>
+  </dialog>
 </body>
 </html>
